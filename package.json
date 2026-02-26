@@ -1,5 +1,5 @@
 {
-  "name": "testingv21",
+  "name": "valonades",
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
@@ -23,16 +23,31 @@
   "private": true,
   "packageManager": "npm@11.0.0",
   "dependencies": {
+    "@angular/animations": "^21.1.5",
+    "@angular/cdk": "^21.2.0",
     "@angular/common": "^21.1.0",
     "@angular/compiler": "^21.1.0",
     "@angular/core": "^21.1.0",
     "@angular/forms": "^21.1.0",
     "@angular/platform-browser": "^21.1.0",
     "@angular/router": "^21.1.0",
+    "@ng-web-apis/common": "^4.14.0",
+    "@ng-web-apis/intersection-observer": "^4.14.0",
+    "@ng-web-apis/mutation-observer": "^4.14.0",
+    "@ng-web-apis/platform": "^4.14.0",
+    "@ng-web-apis/resize-observer": "^4.14.0",
+    "@ng-web-apis/screen-orientation": "^4.14.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide-angular": "^0.575.0",
+    "ng-zorro-antd": "^21.1.0",
     "rxjs": "~7.8.0",
+    "tailwind-merge": "^3.5.0",
+    "tailwindcss-animate": "^1.0.7",
     "tslib": "^2.3.0"
   },
   "devDependencies": {
+    "@angular/aria": "^21.1.5",
     "@angular/build": "^21.1.4",
     "@angular/cli": "^21.1.4",
     "@angular/compiler-cli": "^21.1.0",

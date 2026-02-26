@@ -1,0 +1,21 @@
+<!-- Right Content: Interactive Map Image -->
+<div
+  class="w-full bg-[#18122B] text-white rounded-[32px] p-8 md:p-12 relative min-h-[600px] shadow-lg flex flex-col justify-center items-center border border-slate-800/10 h-full overflow-hidden"
+>
+  <!-- Top Left -->
+  <h2 class="absolute top-8 left-8 text-xl font-bold uppercase tracking-wider text-white z-10">
+    {{ currentMap().name | uppercase }} MAP
+  </h2>
+
+  <!-- Center Interactive Map Area -->
+  <div
+    class="relative w-[85%] max-w-[800px] aspect-[4/3] flex items-center justify-center pt-12 z-0"
+  >
+    <!-- Dynamically displaying map map based on route map! -->
+    <img
+      [src]="currentMap().map"
+      [alt]="currentMap().name + ' Map View'"
+      class="w-full h-full object-contain filter opacity-80 z-0"
+    />
+  </div>
+</div>

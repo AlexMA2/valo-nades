@@ -1,0 +1,13 @@
+<div
+  class="flex flex-col lg:flex-row gap-8 p-6 lg:p-10 w-full max-w-[1400px] mx-auto items-stretch font-sans"
+>
+  <!-- Left Sidebar Controls -->
+  <app-map-filters
+    class="w-full lg:w-[320px] flex flex-col shrink-0 z-10"
+    [currentMap]="selectedMap()"
+    (mapSelected)="onMapChange($event)"
+  />
+
+  <!-- Right Content: Interactive Map Area -->
+  <app-map-nades class="flex-1 w-full flex flex-col min-w-0" [currentMap]="selectedMap()" />
+</div>

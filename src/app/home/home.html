@@ -1,0 +1,12 @@
+<div class="flex flex-col gap-4">
+  <div class="flex flex-col gap-2">
+    <h1 class="text-2xl font-bold">Maps</h1>
+    <p class="text-gray-600">Select a map to view its agents and abilities</p>
+  </div>
+
+  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+    @for (map of MAP_LIST; track map.id) {
+      <app-map-card [map]="map" />
+    }
+  </div>
+</div>
