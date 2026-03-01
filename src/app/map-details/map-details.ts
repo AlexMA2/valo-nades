@@ -11,6 +11,9 @@ import { MapNades } from './map-nades/map-nades';
   standalone: true,
   imports: [CommonModule, MapFilters, MapNades],
   templateUrl: './map-details.html',
+  host: {
+    class: 'flex-1 flex flex-col min-h-0 w-full',
+  },
 })
 export class MapDetails {
   private route = inject(ActivatedRoute);
@@ -35,6 +38,7 @@ export class MapDetails {
   onMapChange(newMapName: string) {
     // Make sure we route to a lowercase slug
     const mapObj = MAP_LIST.find((m) => m.name === newMapName);
+    console.log('🚀 ~ MapDetails ~ onMapChange ~ mapObj:', mapObj);
     const slug = mapObj ? mapObj.id : newMapName.toLowerCase();
     this.router.navigate(['/', slug]);
   }

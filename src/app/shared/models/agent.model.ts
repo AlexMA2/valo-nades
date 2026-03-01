@@ -1,5 +1,7 @@
+import { AgentEnum } from '../constants';
+
 export interface Agent {
-  id: string;
+  id: AgentEnum;
   name: string;
   avatar: string;
 }
