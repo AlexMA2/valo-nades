@@ -1,13 +1,16 @@
 <div class="flex flex-col gap-6 pt-4 w-full">
-  <h1 class="text-2xl font-bold block capitalize mb-2">{{ currentMap().name }}</h1>
+  <h1 class="text-3xl font-black text-brand-light italic mb-2 tracking-tight">
+    {{ currentMap().name }}
+  </h1>
 
   <button
     nz-button
     nzType="primary"
-    class="w-full border border-slate-700 bg-white rounded-[12px] py-2.5 hover:bg-slate-50 transition-colors capitalize text-sm font-medium shadow-sm"
+    class="w-full bg-brand-red border-none rounded-none py-6 uppercase font-bold text-lg italic shadow-lg hover:brightness-110 active:scale-95 transition-all"
     type="button"
+    (click)="onSubmitNade()"
   >
-    submit skill
+    Submit nade
   </button>
 
   <!-- Favorites Switch -->
@@ -19,24 +22,38 @@
     />
     <ng-template #checkedTemplate><nz-icon nzType="star" nzTheme="fill" /></ng-template>
     <ng-template #unCheckedTemplate><nz-icon nzType="star" nzTheme="outline" /></ng-template>
-    <span class="text-[15px] font-medium text-slate-700">Favorites</span>
+    <span class="text-[15px] font-bold text-brand-light">Favorites</span>
   </div>
 
   <!-- Radiante / Agents Grid -->
   <div class="flex flex-col gap-2 mt-2">
-    <h3 class="text-[15px] font-medium text-slate-700">Radiante</h3>
-    <div class="flex gap-4">
+    <h3 class="text-[15px] font-bold text-brand-light opacity-60 uppercase tracking-widest">
+      Radiante
+    </h3>
+    <div class="@container flex gap-4 w-full">
       <nz-radio-group
-        class="grid! grid-cols-auto xs:grid-cols-2 sm:grid-cols-3 gap-1 h-[240px] overflow-y-auto w-full pr-2"
+        class="grid! grid-cols-auto @2xs:grid-cols-2 @sm:grid-cols-3 gap-1 h-[280px] overflow-y-auto w-full pr-2 custom-scrollbar"
         [formField]="filtersForm.agent"
       >
         @for (agent of agents; track agent.id) {
-          <div nz-radio-button class="flex-1 box-content justify-stretch" [nzValue]="agent.id">
-            <div class="flex items-center gap-2 flex-row">
-              <img [src]="agent.avatar" alt="{{ agent.name }}" />
-              <span class="text-xs font-medium text-slate-700">{{ agent.name }}</span>
+          <label
+            nz-radio-button
+            class="flex-1! !h-[56px] !flex !items-center !justify-start !px-4 group overflow-hidden transition-all"
+            [nzValue]="agent.id"
+          >
+            <div class="flex items-center gap-3 w-full h-full">
+              <img
+                [src]="agent.avatar"
+                alt="{{ agent.name }}"
+                class="w-8 h-8 object-contain shrink-0"
+              />
+              <span
+                class="text-[11px] font-black uppercase tracking-wider text-brand-light/80 group-[#ant-radio-button-wrapper-checked]:text-white leading-none"
+              >
+                {{ agent.name }}
+              </span>
             </div>
-          </div>
+          </label>
         }
       </nz-radio-group>
     </div>
@@ -44,47 +61,24 @@
 
   <!-- Skills -->
   <div class="flex flex-col gap-2 mt-2">
-    <h3 class="text-[15px] font-medium text-slate-700">Skills</h3>
+    <h3 class="text-[15px] font-bold text-brand-light opacity-60">Skill</h3>
     <div class="flex gap-2">
-      <nz-radio-group class="flex! w-full" [formField]="filtersForm.skill">
+      <nz-radio-group class="flex! w-full gap-1" [formField]="filtersForm.skill">
         @for (skill of skills; track skill) {
           <label
-            class="flex-1! flex! items-center justify-center"
             nz-radio-button
+            class="flex-1! !h-[56px] !flex !items-center !justify-center transition-all"
             [nzValue]="skill"
-            >{{ skill }}</label
           >
+            <span class="text-xs font-black uppercase">Skill {{ skill }}</span>
+          </label>
         }
       </nz-radio-group>
     </div>
   </div>
 
-  <!-- Team -->
-  <!-- <div class="flex flex-col gap-2 mt-2">
-    <h3 class="text-[15px] font-medium text-slate-700">Team</h3>
-    <div class="flex gap-2">
-      @for (team of teams; track team) {
-        <button
-          nz-button
-          nzType="primary"
-          class="flex-1 py-1.5 px-1 border rounded-[10px] text-xs capitalize font-medium transition-colors shadow-sm"
-          [class.border-slate-800]="selectedTeam() === team"
-          [class.bg-slate-50]="selectedTeam() === team"
-          [class.text-slate-900]="selectedTeam() === team"
-          [class.border-slate-800]="selectedTeam() !== team"
-          [class.bg-white]="selectedTeam() !== team"
-          [class.text-slate-600]="selectedTeam() !== team"
-          [class.hover:bg-slate-50]="selectedTeam() !== team"
-          (click)="selectedTeam.set(team)"
-        >
-          {{ team }}
-        </button>
-      }
-    </div>
-  </div> -->
-
   <div class="flex flex-col gap-2 mt-2">
-    <h3 class="text-[15px] font-medium text-slate-700">Map</h3>
+    <h3 class="text-[15px] font-bold text-brand-light opacity-60">Map</h3>
     <div class="relative w-full">
       <nz-select class="w-full" [formField]="filtersForm.map">
         @for (map of maps; track map.id) {

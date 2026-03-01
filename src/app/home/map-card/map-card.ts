@@ -5,6 +5,9 @@ import { ValorantMap } from '@models/map.model';
   selector: 'app-map-card',
   imports: [],
   templateUrl: './map-card.html',
+  host: {
+    class: 'block',
+  },
 })
 export class MapCard {
   map = input.required<ValorantMap>();

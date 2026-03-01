@@ -5,5 +5,5 @@ export interface MapFiltersDto {
   onlyFavorites: boolean;
   map: MapEnum | null;
   agent: AgentEnum | null;
-  skill: 1 | 2 | 3 | null;
+  skill: 1 | 2 | 3 | 4 | null;
 }

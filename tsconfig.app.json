@@ -25,6 +25,12 @@
       "@constants/*": [
         "src/app/shared/constants/*"
       ],
+      "@data-access/*": [
+        "src/app/shared/data-access/*"
+      ],
+      "@environments/*": [
+        "src/environments/*"
+      ]
     }
   },
   "include": [

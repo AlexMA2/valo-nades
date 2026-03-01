@@ -1,4 +1,13 @@
-import { ChangeDetectionStrategy, Component, effect, input, output, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  effect,
+  inject,
+  input,
+  output,
+  signal,
+} from '@angular/core';
+import { NadesFacade } from '../nades.facade';
 import { FormsModule } from '@angular/forms';
 import { form, FormField } from '@angular/forms/signals';
 import { AGENTS } from '@constants/agents';
@@ -36,6 +45,7 @@ export class MapFilters {
 
   currentMap = input.required<ValorantMap>();
   mapSelected = output<MapEnum>();
+  submitNade = output<void>();
 
   /**
    * Options
@@ -43,7 +53,7 @@ export class MapFilters {
   teams = ['any', 'defendant', 'attackers'];
   maps = MAP_LIST;
   agents = AGENTS;
-  skills = [1, 2, 3];
+  skills = [1, 2, 3, 4];
 
   filtersModel = signal<MapFiltersDto>({
     onlyFavorites: false,
@@ -54,20 +64,37 @@ export class MapFilters {
 
   filtersForm = form(this.filtersModel);
 
+  private nadesFacade = inject(NadesFacade);
+
   constructor() {
     effect(() => {
       this.filtersForm.map().value.set(this.currentMap().id);
     });
 
     effect(() => {
-      const map = this.filtersForm.map().value();
-      if (map) {
-        this.mapSelected.emit(map);
+      const mapId = this.filtersForm.map().value();
+      const agentId = this.filtersForm.agent().value();
+      const skillId = this.filtersForm.skill().value() as number | null;
+
+      if (mapId) {
+        this.nadesFacade.setMap(mapId);
+        this.mapSelected.emit(mapId);
+      }
+      if (agentId) {
+        this.nadesFacade.setAgent(agentId);
+      }
+      if (skillId !== null && skillId !== undefined) {
+        this.nadesFacade.setAbility(skillId);
       }
     });
   }
 
   onSelectAgent(agent: Agent) {
     this.filtersForm.agent().value.set(agent.id);
+  }
+
+  onSubmitNade(): void {
+    console.log('🚀 ~ MapFilters ~ onSubmitNade ~ this.submitNade:', this.submitNade);
+    this.submitNade.emit();
   }
 }

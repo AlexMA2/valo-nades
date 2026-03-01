@@ -1,0 +1,63 @@
+.glass-morphism {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+::ng-deep .ant-form-item-label > label {
+  color: #94a3b8 !important;
+  font-weight: 600;
+}
+
+::ng-deep .ant-select-selector {
+  background: rgba(0, 0, 0, 0.2) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  color: white !important;
+  border-radius: 12px !important;
+}
+
+::ng-deep .ant-input {
+  background: rgba(0, 0, 0, 0.2) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  color: white !important;
+  border-radius: 12px !important;
+}
+
+::ng-deep .ant-select-arrow {
+  color: white !important;
+}
+
+::ng-deep .ant-input-affix-wrapper {
+  background: rgba(0, 0, 0, 0.2) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  border-radius: 12px !important;
+}
+
+/* Fix for nz-select multiple tags visibility */
+::ng-deep .ant-select-multiple .ant-select-selection-item {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: #f1f5f9 !important;
+  border-radius: 6px !important;
+}
+
+::ng-deep .ant-select-multiple .ant-select-selection-item-remove {
+  color: #cbd5e1 !important;
+}
+
+/* Fix for nz-select dropdown */
+::ng-deep .ant-select-dropdown {
+  background-color: #1e1b4b !important;
+}
+
+::ng-deep .ant-select-item {
+  color: white !important;
+}
+
+::ng-deep .ant-select-item-option-selected:not(.ant-select-item-option-disabled) {
+  background-color: #312e81 !important;
+}
+
+::ng-deep .ant-select-item-option-active:not(.ant-select-item-option-disabled) {
+  background-color: #3730a3 !important;
+}

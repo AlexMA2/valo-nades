@@ -1,21 +1,118 @@
 <!-- Right Content: Interactive Map Image -->
 <div
-  class="w-full bg-[#18122B] text-white rounded-[32px] p-8 md:p-12 relative min-h-[600px] shadow-lg flex flex-col justify-center items-center border border-slate-800/10 h-full overflow-hidden"
+  class="w-full bg-[#18122B] text-white rounded-[32px] p-4 md:p-8 relative min-h-[600px] shadow-lg flex flex-col justify-center items-center border border-slate-800/10 h-full overflow-hidden"
 >
-  <!-- Top Left -->
-  <h2 class="absolute top-8 left-8 text-xl font-bold uppercase tracking-wider text-white z-10">
-    {{ currentMap().name | uppercase }} MAP
-  </h2>
+  <!-- Loading state -->
+  @if (facade.loading()) {
+    <div
+      class="absolute inset-0 bg-black/20 flex items-center justify-center z-50 backdrop-blur-[2px]"
+    >
+      <div class="flex flex-col items-center gap-2">
+        <div
+          class="w-10 h-10 border-4 border-blue-500 border-t-transparent rounded-full animate-spin"
+        ></div>
+        <span class="text-white font-bold text-sm">Loading Nades...</span>
+      </div>
+    </div>
+  }
 
   <!-- Center Interactive Map Area -->
-  <div
-    class="relative w-[85%] max-w-[800px] aspect-[4/3] flex items-center justify-center pt-12 z-0"
-  >
-    <!-- Dynamically displaying map map based on route map! -->
+  <div class="relative w-full aspect-[4/3] max-w-[800px] flex items-center justify-center z-0">
     <img
       [src]="currentMap().map"
       [alt]="currentMap().name + ' Map View'"
       class="w-full h-full object-contain filter opacity-80 z-0"
     />
+
+    <!-- Nades Markers -->
+    <!-- 1. Target Groups (Landing Zones) -->
+    @for (group of facade.groupedTargets(); track $index) {
+      <div
+        class="absolute -translate-x-1/2 -translate-y-1/2 w-6 h-6 bg-red-600 rounded-full border-2 border-white shadow-[0_0_15px_rgba(220,38,38,0.5)] cursor-pointer hover:scale-110 transition-all flex items-center justify-center group/target"
+        [style.left.%]="group[0].target.x"
+        [style.top.%]="group[0].target.y"
+        (click)="facade.toggleTargetGroup(group)"
+        [title]="group.length + ' lineups land here'"
+      >
+        <span class="text-[10px] font-bold text-white">{{ group.length }}</span>
+      </div>
+    }
+
+    <!-- 2. Starting Positions for Selected Group -->
+    @for (nade of facade.positionsForSelectedTarget(); track nade.id) {
+      <div
+        class="absolute -translate-x-1/2 -translate-y-1/2 w-5 h-5 bg-green-500 rounded-full border-2 border-white shadow-[0_0_10px_rgba(34,197,94,0.6)] cursor-pointer hover:scale-125 transition-transform"
+        [style.left.%]="nade.position.x"
+        [style.top.%]="nade.position.y"
+        nz-popover
+        [nzPopoverContent]="popoverContent"
+        nzPopoverPlacement="right"
+        nzPopoverTrigger="hover"
+      >
+        <ng-template #popoverContent>
+          <div class="w-64 flex flex-col gap-3">
+            <div class="grid grid-cols-2 gap-2">
+              <div class="flex flex-col gap-1 text-[10px] uppercase font-bold text-slate-500">
+                <span>Position</span>
+                <img
+                  [src]="nade.metadata.positionImg"
+                  class="w-full h-20 object-cover rounded-lg border border-slate-200"
+                />
+              </div>
+              <div class="flex flex-col gap-1 text-[10px] uppercase font-bold text-slate-500">
+                <span>Lineup</span>
+                <img
+                  [src]="nade.metadata.aimImg"
+                  class="w-full h-20 object-cover rounded-lg border border-slate-200"
+                />
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-1">
+              @for (move of nade.metadata.movements; track $index) {
+                <nz-tag [nzColor]="'blue'">{{ move | titlecase }}</nz-tag>
+              }
+            </div>
+
+            <button
+              nz-button
+              nzBlock
+              nzType="primary"
+              nzSize="small"
+              class="text-[11px] font-semibold mt-1"
+            >
+              Mark as Favorite
+            </button>
+          </div>
+        </ng-template>
+      </div>
+    }
+
+    <!-- Empty State -->
+    @if (
+      !facade.loading() &&
+      facade.selectedAgent() &&
+      facade.selectedAbility() &&
+      facade.allNades().length === 0
+    ) {
+      <div
+        class="absolute inset-0 flex items-center justify-center bg-black/10 pointer-events-none"
+      >
+        <span
+          class="bg-black/60 px-4 py-2 rounded-full text-white text-sm font-medium backdrop-blur-sm"
+          >No nades found for this agent/skill</span
+        >
+      </div>
+    } @else if (!facade.selectedAgent() || !facade.selectedAbility()) {
+      <div
+        class="absolute inset-0 flex items-center justify-center bg-black/10 pointer-events-none"
+      >
+        <span
+          class="bg-blue-600/60 px-6 py-3 rounded-full text-white text-md font-bold backdrop-blur-md border border-white/20"
+        >
+          Please select an agent and skill to see lineups
+        </span>
+      </div>
+    }
   </div>
 </div>

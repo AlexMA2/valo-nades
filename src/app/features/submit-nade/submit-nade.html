@@ -1,0 +1,233 @@
+<div class="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-2 gap-8 py-8 px-4">
+  <!-- Left Side: Interactive Map -->
+  <div class="flex flex-col gap-6">
+    <div class="flex justify-between items-end border-b-2 border-white/10 pb-4">
+      <h2 class="text-3xl font-black uppercase tracking-tighter text-brand-light mb-0">
+        Select Points
+      </h2>
+      <nz-select
+        [ngModel]="selectedMapId()"
+        (ngModelChange)="selectedMapId.set($event)"
+        class="w-40 !rounded-none"
+        [nzDisabled]="loading()"
+      >
+        @for (map of maps; track map.id) {
+          <nz-option [nzValue]="map.id" [nzLabel]="map.name"></nz-option>
+        }
+      </nz-select>
+    </div>
+
+    <!-- Instruction Bar -->
+    @if (facade.selectingType()) {
+      <div class="bg-brand-red/10 border border-brand-red p-3 text-center skew-x-[-10deg]">
+        <div class="skew-x-[10deg]">
+          <span class="text-brand-red font-black uppercase tracking-widest text-xs"
+            >Instruction:</span
+          >
+          <span class="text-brand-light font-bold uppercase text-xs ml-2"
+            >Click on the map to set <strong>{{ facade.selectingType() }}</strong></span
+          >
+        </div>
+      </div>
+    }
+
+    <div
+      class="relative w-full aspect-[4/3] bg-brand-dark overflow-hidden border-2 border-white/5 shadow-2xl group cursor-crosshair"
+    >
+      <img
+        [src]="selectedMap().map"
+        [alt]="selectedMap().name"
+        class="w-full h-full object-contain filter brightness-90 transition-all duration-300 group-hover:brightness-100"
+        (click)="onMapClick($event)"
+      />
+
+      <!-- Markers -->
+      @if (facade.position()) {
+        <div
+          [style.left.%]="facade.position()!.x"
+          [style.top.%]="facade.position()!.y"
+          class="absolute -translate-x-1/2 -translate-y-1/2 w-6 h-6 bg-val-green rounded-none border-2 border-white shadow-lg pointer-events-none flex items-center justify-center animate-pulse"
+        >
+          <span class="text-[10px] font-black text-brand-dark">P</span>
+        </div>
+      }
+      @if (facade.target()) {
+        <div
+          [style.left.%]="facade.target()!.x"
+          [style.top.%]="facade.target()!.y"
+          class="absolute -translate-x-1/2 -translate-y-1/2 w-6 h-6 bg-brand-red rounded-none border-2 border-white shadow-lg pointer-events-none flex items-center justify-center animate-pulse"
+        >
+          <span class="text-[10px] font-black text-white">T</span>
+        </div>
+      }
+    </div>
+
+    <div class="flex gap-4">
+      <button
+        nz-button
+        [nzType]="facade.selectingType() === 'position' ? 'primary' : 'default'"
+        class="flex-1 !h-14 !rounded-none font-black uppercase tracking-widest !border-2"
+        [class.!bg-val-green]="facade.selectingType() === 'position'"
+        [class.!text-brand-dark]="facade.selectingType() === 'position'"
+        (click)="facade.selectingType.set('position')"
+        [disabled]="loading()"
+      >
+        <i nz-icon nzType="environment" nzTheme="outline"></i>
+        Set Position
+      </button>
+      <button
+        nz-button
+        [nzType]="facade.selectingType() === 'target' ? 'primary' : 'default'"
+        class="flex-1 !h-14 !rounded-none font-black uppercase tracking-widest !border-2"
+        [class.!bg-brand-red]="facade.selectingType() === 'target'"
+        (click)="facade.selectingType.set('target')"
+        [disabled]="loading()"
+      >
+        <i nz-icon nzType="aim" nzTheme="outline"></i>
+        Set Target
+      </button>
+    </div>
+
+    <div
+      class="p-4 bg-white/5 border-l-4 border-brand-red text-xs uppercase font-bold tracking-wider text-val-gray space-y-1"
+    >
+      <p><span class="text-val-green">Position (P):</span> Where you stand.</p>
+      <p><span class="text-brand-red">Target (T):</span> Where it lands.</p>
+    </div>
+  </div>
+
+  <!-- Right Side: Form Details -->
+  <div class="flex flex-col gap-6">
+    <div class="flex flex-col border-b-2 border-white/10 pb-4">
+      <h2 class="text-3xl font-black uppercase tracking-tighter text-brand-light mb-0">
+        Fill Details
+      </h2>
+    </div>
+
+    <form
+      nz-form
+      [formGroup]="facade.validateForm"
+      nzLayout="vertical"
+      (ngSubmit)="submitForm()"
+      class="bg-white/[0.02] p-8 border border-white/5"
+    >
+      <div class="grid grid-cols-2 gap-6">
+        <nz-form-item>
+          <nz-form-label nzRequired>Agent</nz-form-label>
+          <nz-form-control nzErrorTip="Please select an agent">
+            <nz-select
+              formControlName="agent"
+              nzPlaceHolder="Select agent"
+              nzShowSearch
+              [nzDisabled]="loading()"
+            >
+              @for (agent of agents; track $index) {
+                <nz-option [nzValue]="agent.id" [nzLabel]="agent.name"></nz-option>
+              }
+            </nz-select>
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+          <nz-form-label nzRequired>Ability Slot</nz-form-label>
+          <nz-form-control nzErrorTip="Please select ability">
+            <nz-select formControlName="ability" nzPlaceHolder="1-4" [nzDisabled]="loading()">
+              @for (a of abilities; track $index) {
+                <nz-option [nzValue]="a" [nzLabel]="'Skill ' + a"></nz-option>
+              }
+            </nz-select>
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+
+      <nz-form-item>
+        <nz-form-label nzRequired>Body Movements</nz-form-label>
+        <nz-form-control nzErrorTip="Select at least one">
+          <nz-select
+            formControlName="movements"
+            nzMode="multiple"
+            nzPlaceHolder="Select movements"
+            [nzDisabled]="loading()"
+          >
+            @for (m of movements; track $index) {
+              <nz-option [nzValue]="m" [nzLabel]="m | titlecase"></nz-option>
+            }
+          </nz-select>
+        </nz-form-control>
+      </nz-form-item>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <nz-form-item>
+          <nz-form-label nzRequired>Position Image</nz-form-label>
+          <nz-form-control nzErrorTip="Image required">
+            <nz-upload
+              class="avatar-uploader"
+              nzType="drag"
+              [nzMultiple]="false"
+              [nzBeforeUpload]="facade.beforeUploadPos"
+              [nzFileList]="facade.positionFileList()"
+              [nzDisabled]="loading()"
+            >
+              @if (facade.positionPreview()) {
+                <div class="relative">
+                  <img [src]="facade.positionPreview()" class="w-full h-24 object-cover" />
+                </div>
+              } @else {
+                <div class="py-4">
+                  <i nz-icon nzType="camera" class="text-2xl opacity-20"></i>
+                  <p class="text-[10px] uppercase font-bold opacity-40 mt-2">Upload Position</p>
+                </div>
+              }
+            </nz-upload>
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+          <nz-form-label nzRequired>Lineup Image</nz-form-label>
+          <nz-form-control nzErrorTip="Image required">
+            <nz-upload
+              class="avatar-uploader"
+              nzType="drag"
+              [nzMultiple]="false"
+              [nzBeforeUpload]="facade.beforeUploadAim"
+              [nzFileList]="facade.aimFileList()"
+              [nzDisabled]="loading()"
+            >
+              @if (facade.aimPreview()) {
+                <div class="relative">
+                  <img [src]="facade.aimPreview()" class="w-full h-24 object-cover" />
+                </div>
+              } @else {
+                <div class="py-4">
+                  <i nz-icon nzType="aim" class="text-2xl opacity-20"></i>
+                  <p class="text-[10px] uppercase font-bold opacity-40 mt-2">Upload Lineup</p>
+                </div>
+              }
+            </nz-upload>
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+
+      <div class="flex gap-4 pt-6 mt-6 border-t border-white/5">
+        <button
+          nz-button
+          type="button"
+          (click)="cancel()"
+          class="flex-1 !h-14 !rounded-none !bg-white/5 !border-white/10 !text-val-gray font-bold uppercase hover:!border-white/50 transition-all"
+          [disabled]="loading()"
+        >
+          Cancel
+        </button>
+        <button
+          nz-button
+          nzType="primary"
+          [nzLoading]="loading()"
+          class="flex-[2] !h-14 !rounded-none bg-brand-red !border-none font-bold uppercase italic shadow-lg hover:brightness-110 active:scale-95 transition-all"
+          [disabled]="loading()"
+        >
+          Submit Nade
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

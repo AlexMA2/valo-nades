@@ -1,8 +1,32 @@
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideRouter } from '@angular/router';
+import { provideAnimations } from '@angular/platform-browser/animations';
+import { provideNzIcons } from 'ng-zorro-antd/icon';
+import {
+  FilterOutline,
+  MenuOutline,
+  StarFill,
+  StarOutline,
+  EnvironmentOutline,
+  AimOutline,
+  CameraOutline,
+} from '@ant-design/icons-angular/icons';
 
 import { routes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
-  providers: [provideBrowserGlobalErrorListeners(), provideRouter(routes)],
+  providers: [
+    provideBrowserGlobalErrorListeners(),
+    provideRouter(routes),
+    provideAnimations(),
+    provideNzIcons([
+      FilterOutline,
+      MenuOutline,
+      StarFill,
+      StarOutline,
+      EnvironmentOutline,
+      AimOutline,
+      CameraOutline,
+    ]),
+  ],
 };

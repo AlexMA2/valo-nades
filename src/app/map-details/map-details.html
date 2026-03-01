@@ -1,13 +1,49 @@
 <div
-  class="flex-1 flex flex-col lg:flex-row gap-8 p-6 lg:p-10 w-full max-w-[1400px] mx-auto items-stretch font-sans min-h-0"
+  class="flex-1 flex flex-col lg:flex-row gap-8 p-6 lg:p-10 w-full max-w-[1200px] mx-auto items-stretch min-h-0"
 >
-  <!-- Left Sidebar Controls -->
-  <app-map-filters
-    class="w-full lg:w-[360px] flex flex-col shrink-0 z-10"
-    [currentMap]="selectedMap()"
-    (mapSelected)="onMapChange($event)"
-  />
+  <!-- Left Sidebar Controls (Desktop) -->
+  @if (!isMobile().matches) {
+    <app-map-filters
+      class="w-full lg:w-[360px] flex flex-col shrink-0 z-10"
+      [currentMap]="selectedMap()"
+      (mapSelected)="onMapChange($event)"
+      (submitNade)="onSubmitNade()"
+    />
+  }
 
   <!-- Right Content: Interactive Map Area -->
-  <app-map-nades class="flex-1 w-full flex flex-col min-w-0" [currentMap]="selectedMap()" />
+  <div class="flex-1 w-full flex flex-col min-w-0">
+    @if (isMobile().matches) {
+      <div class="flex items-center gap-4 mb-6">
+        <button
+          nz-button
+          nzType="default"
+          class="flex items-center justify-center border-slate-200"
+          (click)="drawerVisible.set(true)"
+        >
+          <nz-icon nzType="menu" nzTheme="outline" />
+        </button>
+        <h1 class="font-bold capitalize text-2xl/7 text-slate-100">
+          {{ selectedMap().name }}
+        </h1>
+      </div>
+    }
+    <app-map-nades class="flex-1 w-full flex flex-col min-w-0" [currentMap]="selectedMap()" />
+  </div>
 </div>
+
+<nz-drawer
+  [nzVisible]="drawerVisible()"
+  nzPlacement="left"
+  nzTitle="Map Filters"
+  (nzOnClose)="drawerVisible.set(false)"
+  [nzWidth]="340"
+>
+  <ng-container *nzDrawerContent>
+    <app-map-filters
+      [currentMap]="selectedMap()"
+      (mapSelected)="onMapChange($event)"
+      (submitNade)="onSubmitNade()"
+    />
+  </ng-container>
+</nz-drawer>

@@ -1,1 +1,172 @@
 @import 'tailwindcss';
+
+@theme {
+  --color-brand-dark: #0f1923;
+  --color-brand-light: #ece8e1;
+  --color-brand-red: #ff4655;
+  --color-brand-accent: #16212b;
+  --color-val-gray: #8b978f;
+  --color-val-green: #a6f9d6;
+}
+
+:root {
+  color-scheme: dark !important;
+}
+
+html,
+body {
+  background-color: #0f1923 !important;
+  color: #ece8e1 !important;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  font-family: 'Rajdhani', sans-serif !important;
+}
+
+/* Global Visibility - Force light text on dark background */
+div,
+span,
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+label,
+a,
+button,
+input,
+select,
+b,
+strong,
+i,
+em {
+  color: #ece8e1 !important;
+}
+
+/* Exceptions for Color Utilities */
+.text-brand-red {
+  color: #ff4655 !important;
+}
+.text-val-gray,
+.ant-form-item-label > label {
+  color: #8b978f !important;
+}
+.text-val-green {
+  color: #a6f9d6 !important;
+}
+
+/* Font Family & Geometry */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.ant-btn,
+.ant-radio-button-wrapper {
+  font-family: 'Rajdhani', sans-serif !important;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* Component Darkening - Nuclear Backgrounds */
+.ant-select-selector,
+.ant-input,
+.ant-input-number,
+.ant-picker,
+.ant-drawer-content,
+.ant-select-dropdown,
+.ant-popover-inner,
+.ant-modal-content {
+  background-color: #16212b !important;
+  border-color: #3e4952 !important;
+}
+
+/* Selector Focus / Selection States */
+.ant-select-focused:not(.ant-select-disabled).ant-select:not(.ant-select-customize-input)
+  .ant-select-selector,
+.ant-select:not(.ant-select-disabled):hover .ant-select-selector,
+.ant-input:focus,
+.ant-input:hover {
+  border-color: #ff4655 !important;
+  box-shadow: 0 0 0 2px rgba(255, 70, 85, 0.2) !important;
+}
+
+/* Subtle background for unchecked radio buttons */
+.ant-radio-button-wrapper {
+  background-color: rgba(22, 33, 43, 0.6) !important;
+  border-color: #3e4952 !important;
+}
+
+.ant-drawer-header,
+.ant-popover-title {
+  background-color: #16212b !important;
+  border-bottom: 2px solid #ff4655 !important;
+}
+
+.ant-btn-primary {
+  background-color: #ff4655 !important;
+  border: none !important;
+
+  span {
+    color: #1b1b1b !important;
+  }
+}
+
+.ant-btn-default {
+  background-color: color-mix(in oklab, var(--color-white) 5%, transparent) !important;
+  border: none !important;
+
+  span {
+    color: #afafaf !important;
+  }
+}
+
+/* Selection State - Forced Priority */
+.ant-radio-button-wrapper-checked {
+  background-color: #ff4655 !important;
+  border-color: #ff4655 !important;
+}
+
+/* Ensure text inside checked buttons is explicitly white and overrides global visibility */
+.ant-radio-group .ant-radio-button-wrapper-checked *,
+.ant-radio-group .ant-radio-button-wrapper-checked span {
+  color: #ffffff !important;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0f1923;
+}
+::-webkit-scrollbar-thumb {
+  background: #3e4952;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ff4655;
+}
+
+/* Selection & Selection Items */
+.ant-select-item-option-selected:not(.ant-select-item-option-disabled) {
+  background-color: #ff4655 !important;
+}
+
+.ant-select-item-option-selected:not(.ant-select-item-option-disabled) * {
+  color: #ffffff !important;
+}
+
+.ant-select-item-option-active:not(.ant-select-item-option-disabled) {
+  background-color: rgba(255, 70, 85, 0.1) !important;
+}
+
+/* Fix for containers leaking full width */
+.max-w-1200 {
+  max-width: 1200px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}

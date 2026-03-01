@@ -1,5 +1,5 @@
 <div
-  class="tile group relative h-0 overflow-hidden pb-[100%] text-white shadow-sm transition md:pb-[112%] tile-shadow-hover scale-100 ease-in-out hover:scale-[1.025]"
+  class="w-full h-full border border-slate-400 group relative overflow-hidden text-white shadow-sm transition scale-100 ease-in-out hover:scale-[1.025]"
 >
   <a
     class="absolute inset-0 plausible-event-name=Map+card plausible-event-map=Mirage"
@@ -8,18 +8,17 @@
       <img
         aria-hidden="true"
         [alt]="map().name + ' image'"
-        class="absolute object-contain inset-0 z-0 h-full w-full rounded-lg text-[0] brightness-[.65] transition scale-100 ease-in-out group-hover:scale-[1.02] group-hover:brightness-[.7]"
-        [src]="map().map"
-        style="
-          background-image: url(&quot;data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http%3A//www.w3.org/2000/svg'%3E%3Cimage style='filter:blur(20px)' preserveAspectRatio='xMidYMid slice' x='0' y='0' height='100%25' width='100%25' href='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA0AAAAQCAIAAABCwWJuAAAACXBIWXMAAAPoAAAD6AG1e1JrAAACfUlEQVR4nC3QX0hTcRQH8F/0EEQPQS+99NBbEPQgFU4QE6TMltKcq1CZhC0DN3O46VCvzemc19o0Lzo3i3La5tyma1OT3NJw8x9das5pOco2N71TpyIYkXL6DYIv5+Hw4XzhoPikcmdSvu9p2JtSxD81wDIFwU74ocWZov0tniPNDLTNAdKUZVpaisa1pV/NVT6zGALa/271pX/J30WD7gu88gNya4stzQU6WU5lQYqt+e6mi/CZpRDUw0/9WnC+dxn6VsC0AqhDcsPYyLM18V4TOXaS95dWdddxu4m8bW/bzhptC8G7MDgjgGIu2Whb4XzP4w7pLQeZFxqpDI3XBYYqugmOkaryRmFiG1wMoINp+Vg7/2CqHl/FDvcyHuXCkCQ4Ips2iJY/dtA70NpHoeioGLu9yVpTA89Jco7oxt0ZBW0U4pNegyjqIj6HmUAMkL48DbsucXpd4eX3z3JhUbnnradq+NrqXJ+5PDwmfarMFz+4hl6IMnSSm672e1JekkPJhgXlwaziLSkaeF4yoSueN4iIJ+xHmZeQoiSjIj9VmJtE1RQ6yRz4TsI3zXBn5aBa0K/IVou5d1jn0y+eQZQAcZKP2eUnDGSJu5ULv9QQ6Zwz1uK362S3VUK2nHWqseAqelOGSrNQv/Q4IUiPz1KwaoDVXlg3AzOA55xRVp51gbifjKqK0qofXhdwrvQ08RNiWgMe9R9bDUZOnaQoO/XsSXQaIcRmnZPyU/S13IBTDhETbAzA5mAiW3aIWg6XehYdqkFKiGB/BHadwFggZk0g3Bgxw7o10cvYYMMKEby3IogPw6Ebfn+A+FBChPogbEokaoEtB8TswNjx/Ae0K5OrpRC17wAAAABJRU5ErkJggg=='/%3E%3C/svg%3E&quot;);
-        "
+        class="absolute object-cover inset-0 z-0 h-full w-full text-[0] brightness-[.65] transition scale-100 ease-in-out group-hover:scale-[1.02] group-hover:brightness-[.7]"
+        [src]="map().background"
       />
 
       <div
-        class="font-brand tracking-brand drop-shadow-map-tile absolute inset-x-0 bottom-[9%] z-10 text-center text-2xl md:text-3xl lg:text-2xl xl:text-3xl"
+        class="font-bold tracking-brand absolute inset-x-0 bottom-[0] z-10 left-[5%] text-2xl md:text-3xl lg:text-2xl xl:text-3xl"
       >
         {{ map().name
-        }}<small class="block text-base text-neutral-200 xl:mt-0.5">{{ totalNades() }} nades</small>
+        }}<small class="block font-light text-base text-neutral-200 xl:mt-0.5"
+          >{{ totalNades() }} nades</small
+        >
       </div>
     </div></a
   >

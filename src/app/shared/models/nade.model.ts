@@ -1,6 +1,13 @@
+import { AgentEnum } from '../constants';
 import { MapEnum } from './map.model';
 import { Person } from './person.model';
 import { Position } from './position.model';
+
+export enum NadeStatus {
+  PENDING = 'pending',
+  APPROVED = 'approved',
+  REJECTED = 'rejected',
+}
 
 export interface Nade {
   id: string;
@@ -8,17 +15,27 @@ export interface Nade {
   position: Position;
   target: Position;
   metadata: NadeMetadata;
-  ability: string;
-  agent: string;
+  ability: 1 | 2 | 3 | 4;
+  agent: AgentEnum;
+  status: NadeStatus;
   created_at: string;
   updated_at?: string;
   createdBy?: Person;
 }
 
+export interface CreateNade {
+  map: MapEnum;
+  position: Position;
+  target: Position;
+  metadata: NadeMetadata;
+  ability: 1 | 2 | 3 | 4;
+  agent: AgentEnum;
+}
+
 export interface NadeMetadata {
-  targetImg: string;
+  positionImg: string;
   aimImg: string;
-  extra: any; // Depends on the agent
+  extra?: Record<string, unknown>; // Depends on the agent
   movements: BodyMovement[];
 }
 
