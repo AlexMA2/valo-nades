@@ -90,15 +90,18 @@ export class SubmitNadeFacade {
   onMapClick(event: MouseEvent): void {
     if (!this.selectingType()) return;
 
-    const img = event.currentTarget as HTMLImageElement;
-    const rect = img.getBoundingClientRect();
+    const el = event.currentTarget as HTMLElement;
+    const rect = el.getBoundingClientRect();
     const x = ((event.clientX - rect.left) / rect.width) * 100;
     const y = ((event.clientY - rect.top) / rect.height) * 100;
 
+    const boundedX = Math.max(0, Math.min(100, x));
+    const boundedY = Math.max(0, Math.min(100, y));
+
     if (this.selectingType() === 'position') {
-      this.position.set({ x, y });
+      this.position.set({ x: boundedX, y: boundedY });
     } else {
-      this.target.set({ x, y });
+      this.target.set({ x: boundedX, y: boundedY });
     }
     this.selectingType.set(null);
   }

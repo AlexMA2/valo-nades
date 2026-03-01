@@ -11,5 +11,5 @@ import { ValorantMap } from '@models/map.model';
 })
 export class MapCard {
   map = input.required<ValorantMap>();
-  totalNades = input<number>(0);
+  count = input<number>();
 }

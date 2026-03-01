@@ -8,6 +8,8 @@ import { NzIconModule } from 'ng-zorro-antd/icon';
 import { NzTypographyModule } from 'ng-zorro-antd/typography';
 import { NzTagModule } from 'ng-zorro-antd/tag';
 import { NzButtonModule } from 'ng-zorro-antd/button';
+import { NzTooltipModule } from 'ng-zorro-antd/tooltip';
+import { NzImageModule } from 'ng-zorro-antd/image';
 
 @Component({
   selector: 'app-map-nades',
@@ -19,6 +21,8 @@ import { NzButtonModule } from 'ng-zorro-antd/button';
     NzTypographyModule,
     NzTagModule,
     NzButtonModule,
+    NzImageModule,
+    NzTooltipModule,
   ],
   templateUrl: './map-nades.html',
 })

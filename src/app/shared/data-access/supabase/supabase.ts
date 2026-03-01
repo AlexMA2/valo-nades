@@ -33,6 +33,10 @@ export class Supabase {
     );
   }
 
+  getNadesCount(): Observable<any> {
+    return from(this.supabase.from('count_by_map').select('*'));
+  }
+
   getPublicUrl(path: string): string {
     return this.supabase.storage.from('nades-images').getPublicUrl(path).data.publicUrl;
   }
