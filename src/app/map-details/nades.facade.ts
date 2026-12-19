@@ -1,6 +1,6 @@
 import { inject, Injectable, signal, computed } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
-import { switchMap, filter, map, tap } from 'rxjs';
+import { catchError, map, of, switchMap, tap } from 'rxjs';
 import { AgentEnum } from '@constants/agents';
 import { NADE_PROVIDER } from '@data-access/supabase/nade.provider';
 import { MapEnum } from '@models/map.model';
@@ -9,9 +9,8 @@ import { Nade } from '@models/nade.model';
 /** Max % distance (on both axes) for two targets to be grouped together. */
 const TARGET_GROUP_THRESHOLD = 1.8;
 
-@Injectable({
-  providedIn: 'root',
-})
+/** Scoped to MapDetails (see its `providers`) so filter state resets when leaving the page. */
+@Injectable()
 export class NadesFacade {
   private readonly nadeProvider = inject(NADE_PROVIDER);
 
@@ -34,17 +33,29 @@ export class NadesFacade {
         ability: this.selectedAbility(),
       })),
     ).pipe(
-      filter((filters) => !!filters.mapId && !!filters.agent && !!filters.ability),
-      tap(() => {
+      tap(() => this.selectedTargetGroup.set(null)), // Reset selection when filters change
+      // Errors are handled per request so a single failure doesn't kill the stream
+      // (and leave `loading` stuck at true).
+      switchMap(({ mapId, agent, ability }) => {
+        // Incomplete filters clear the list, so nades of a previous ability don't linger.
+        if (!mapId || !agent || !ability) {
+          this.loading.set(false);
+          return of([] as Nade[]);
+        }
+
         this.loading.set(true);
-        this.selectedTargetGroup.set(null); // Reset selection when filters change
+        return this.nadeProvider.getNades(mapId, agent, ability).pipe(
+          map((res) => {
+            if (res.error) console.error(res.error);
+            return res.data ?? [];
+          }),
+          catchError((err) => {
+            console.error(err);
+            return of([] as Nade[]);
+          }),
+          tap(() => this.loading.set(false)),
+        );
       }),
-      switchMap((filters) =>
-        this.nadeProvider.getNades(filters.mapId!, filters.agent!, filters.ability!),
-      ),
-      // TODO: `|| res` returns the whole response object when `data` is null (error case).
-      map((res: any) => (res.data as Nade[]) || res || []),
-      tap(() => this.loading.set(false)),
     ),
     { initialValue: [] as Nade[] },
   );
@@ -83,7 +94,7 @@ export class NadesFacade {
     this.selectedAgent.set(agentId);
   }
 
-  setAbility(ability: number): void {
+  setAbility(ability: number | null): void {
     this.selectedAbility.set(ability);
   }
 

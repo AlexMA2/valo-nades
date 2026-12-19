@@ -6,8 +6,10 @@ import { NzButtonModule } from 'ng-zorro-antd/button';
 import { NzDrawerModule } from 'ng-zorro-antd/drawer';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { MAP_LIST } from '@constants/maps';
+import { MapEnum } from '@models/map.model';
 import { MapFilters } from './map-filters/map-filters';
 import { MapNades } from './map-nades/map-nades';
+import { NadesFacade } from './nades.facade';
 
 const MOBILE_BREAKPOINT = '(max-width: 1023px)';
 
@@ -15,6 +17,7 @@ const MOBILE_BREAKPOINT = '(max-width: 1023px)';
   selector: 'app-map-details',
   imports: [MapFilters, MapNades, NzDrawerModule, NzButtonModule, NzIconModule],
   templateUrl: './map-details.html',
+  providers: [NadesFacade],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'flex-1 flex flex-col min-h-0 w-full',
@@ -46,13 +49,12 @@ export class MapDetails {
     );
   });
 
-  protected onMapChange(newMapName: string): void {
-    if (!newMapName || newMapName === this.selectedMapName()) return;
-    // Make sure we route to a lowercase slug
-    const mapObj = MAP_LIST.find((m) => m.name === newMapName);
-    const slug = mapObj ? mapObj.id : newMapName.toLowerCase();
+  protected onMapChange(mapId: MapEnum): void {
+    // MapFilters emits on every filter change, so only navigate when the map really changed.
+    // Map ids are already lowercase slugs.
+    if (!mapId || mapId === this.selectedMap().id) return;
     this.drawerVisible.set(false);
-    this.router.navigate(['/', slug]);
+    this.router.navigate(['/', mapId]);
   }
 
   protected onSubmitNade(): void {

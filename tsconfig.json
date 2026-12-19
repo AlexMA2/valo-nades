@@ -17,7 +17,28 @@
     "baseUrl": "./",
     "paths": {
       "@/*": [
-        "src/app/*"
+        "src/*"
+      ],
+      "@components/*": [
+        "src/app/shared/components/*"
+      ],
+      "@models/*": [
+        "src/app/shared/models/*"
+      ],
+      "@services/*": [
+        "src/app/shared/services/*"
+      ],
+      "@utils/*": [
+        "src/app/shared/utils/*"
+      ],
+      "@constants/*": [
+        "src/app/shared/constants/*"
+      ],
+      "@data-access/*": [
+        "src/app/shared/data-access/*"
+      ],
+      "@environments/*": [
+        "src/environments/*"
       ]
     }
   },

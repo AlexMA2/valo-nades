@@ -1,5 +1,6 @@
 import { TitleCasePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NzButtonModule } from 'ng-zorro-antd/button';
@@ -10,7 +11,9 @@ import { NzSelectModule } from 'ng-zorro-antd/select';
 import { NzTooltipDirective } from 'ng-zorro-antd/tooltip';
 import { NzUploadModule } from 'ng-zorro-antd/upload';
 import { Crosshair } from '@components/crosshair/crosshair';
-import { AGENTS } from '@constants/agents';
+import { abilities } from '@constants/abilities';
+import { isLineupable } from '@constants/ability.helper';
+import { AgentEnum, AGENTS } from '@constants/agents';
 import { MAP_LIST } from '@constants/maps';
 import { MapEnum } from '@models/map.model';
 import { BodyMovement } from '@models/nade.model';
@@ -32,6 +35,7 @@ import { SubmitNadeFacade } from './submit-nade.facade';
   ],
   templateUrl: './submit-nade.html',
   styleUrl: './submit-nade.scss',
+  providers: [SubmitNadeFacade],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'flex-1 flex flex-col min-h-0 w-full p-6 bg-[#0F0A1E] text-white overflow-auto',
@@ -46,7 +50,21 @@ export class SubmitNade {
   protected readonly maps = MAP_LIST;
   protected readonly agents = AGENTS;
   protected readonly movements = Object.values(BodyMovement);
-  protected readonly abilities = [1, 2, 3, 4] as const;
+
+  private readonly selectedAgent = toSignal<AgentEnum | null>(
+    this.facade.validateForm.controls['agent'].valueChanges,
+    { initialValue: null },
+  );
+
+  /** The four ability slots, with the selected agent's ability once there is one. */
+  protected readonly abilitySlots = computed(() => {
+    const agentId = this.selectedAgent();
+    return ([1, 2, 3, 4] as const).map((slot) => {
+      const ability = agentId ? abilities[agentId][slot - 1] : null;
+      const disabled = !!agentId && !isLineupable(agentId, slot);
+      return { slot, ability, disabled, label: ability?.name ?? `Skill ${slot}` };
+    });
+  });
 
   // Map selection state
   protected readonly selectedMapId = signal<MapEnum>(MapEnum.ICEBOX);

@@ -30,6 +30,7 @@ export enum AgentEnum {
   WAYLAY = 'Waylay',
   YORU = 'Yoru',
   MIKS = 'Miks',
+  HUSH = 'Hush',
 }
 
 export const AGENTS: Agent[] = [
@@ -84,6 +85,11 @@ export const AGENTS: Agent[] = [
     avatar: 'assets/agents/Harbor_icon.webp',
   },
   {
+    id: AgentEnum.HUSH,
+    name: 'Hush',
+    avatar: 'assets/agents/Hush_icon.webp',
+  },
+  {
     id: AgentEnum.ISO,
     name: 'Iso',
     avatar: 'assets/agents/Iso_icon.webp',
@@ -102,6 +108,11 @@ export const AGENTS: Agent[] = [
     id: AgentEnum.KILLJOY,
     name: 'Killjoy',
     avatar: 'assets/agents/Killjoy_icon.webp',
+  },
+  {
+    id: AgentEnum.MIKS,
+    name: 'Miks',
+    avatar: 'assets/agents/Miks_icon.webp',
   },
   {
     id: AgentEnum.NEON,

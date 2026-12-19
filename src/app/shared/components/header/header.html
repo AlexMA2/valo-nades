@@ -1,6 +1,18 @@
 <header
   class="flex flex-row py-4 w-full justify-center border-b-2 border-brand-red bg-brand-dark sticky top-0 z-50"
 >
+  @if (!isHome()) {
+    <a
+      nz-button
+      nzType="default"
+      routerLink="/"
+      aria-label="Go to home page"
+      title="Home"
+      class="absolute! left-4 top-1/2 -translate-y-1/2 flex! items-center justify-center w-10! h-10!"
+    >
+      <nz-icon nzType="arrow-left" nzTheme="outline" />
+    </a>
+  }
   <a routerLink="/" class="text-brand-light text-2xl font-black uppercase tracking-[0.2em] m-0"
     >ValoNades</a
   >

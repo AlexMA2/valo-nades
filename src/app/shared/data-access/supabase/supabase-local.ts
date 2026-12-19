@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Observable, of, from } from 'rxjs';
+import { Observable, of, from, map } from 'rxjs';
 import Dexie, { type Table } from 'dexie';
 import { CreateNade, Nade, NadeStatus } from '@models/nade.model';
 import {
@@ -16,6 +16,15 @@ export interface LocalImage {
   path: string;
   blob: Blob;
 }
+
+/** Stable reference stored in the nade instead of a `blob:` URL (those die on reload). */
+const LOCAL_IMAGE_PREFIX = 'local-image:';
+
+const PLACEHOLDER_IMAGE =
+  'data:image/svg+xml;utf8,' +
+  encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400"><rect width="100%" height="100%" fill="#16212b"/><text x="50%" y="50%" fill="#8b978f" font-family="sans-serif" font-size="24" text-anchor="middle" dominant-baseline="middle">Image not available</text></svg>',
+  );
 
 export class ValoNadesDb extends Dexie {
   images!: Table<LocalImage>;
@@ -35,10 +44,12 @@ export class LocalNadeProvider implements NadeProvider {
   private readonly NADES_KEY = 'local_nades';
   private readonly db = new ValoNadesDb();
   private readonly imageUrlCache = new Map<string, string>();
+  /** Resolves once the stored images are loaded into `imageUrlCache`. */
+  private readonly imagesReady: Promise<void>;
 
   constructor() {
     this.initializeNadesStorage();
-    void this.preloadImages();
+    this.imagesReady = this.preloadImages();
   }
 
   private initializeNadesStorage(): void {
@@ -53,10 +64,7 @@ export class LocalNadeProvider implements NadeProvider {
   private async preloadImages(): Promise<void> {
     try {
       const items = await this.db.images.toArray();
-      items.forEach((item) => {
-        const url = URL.createObjectURL(item.blob);
-        this.imageUrlCache.set(item.path, url);
-      });
+      items.forEach((item) => this.cacheImage(item.path, item.blob));
     } catch (error) {
       console.error('Error preloading images from Dexie:', error);
     }
@@ -86,9 +94,7 @@ export class LocalNadeProvider implements NadeProvider {
     try {
       await this.db.images.put({ path, blob: file });
 
-      // Update cache
-      const url = URL.createObjectURL(file);
-      this.imageUrlCache.set(path, url);
+      this.cacheImage(path, file);
 
       return { data: { path }, error: null };
     } catch (error) {
@@ -96,21 +102,32 @@ export class LocalNadeProvider implements NadeProvider {
     }
   }
 
+  /** Returns a persistent reference; it is resolved to an object URL when nades are read. */
   getPublicUrl(path: string): string {
-    return (
-      this.imageUrlCache.get(path) || `https://via.placeholder.com/600x400?text=Resolving+Image...`
-    );
+    return `${LOCAL_IMAGE_PREFIX}${path}`;
   }
 
-  getNades(map: string, agent: string, ability: number): Observable<ProviderResult<Nade[]>> {
-    const nades = this.getLocalNades();
-    const filteredNades = nades.filter(
-      (n) =>
-        n.map.toLowerCase() === map.toLowerCase() &&
-        n.agent.toLowerCase() === agent.toLowerCase() &&
-        Number(n.ability) === Number(ability),
+  getNades(mapId: string, agent: string, ability: number): Observable<ProviderResult<Nade[]>> {
+    return from(this.imagesReady).pipe(
+      map(() => {
+        const filteredNades = this.getLocalNades()
+          .filter(
+            (n) =>
+              n.map.toLowerCase() === mapId.toLowerCase() &&
+              n.agent.toLowerCase() === agent.toLowerCase() &&
+              Number(n.ability) === Number(ability),
+          )
+          .map((n) => ({
+            ...n,
+            metadata: {
+              ...n.metadata,
+              positionImg: this.resolveImageUrl(n.metadata.positionImg),
+              aimImg: this.resolveImageUrl(n.metadata.aimImg),
+            },
+          }));
+        return { data: filteredNades, error: null };
+      }),
     );
-    return of({ data: filteredNades, error: null });
   }
 
   getNadesCount(): Observable<ProviderResult<NadeCount[]>> {
@@ -126,6 +143,21 @@ export class LocalNadeProvider implements NadeProvider {
       total: count,
     }));
     return of({ data, error: null });
+  }
+
+  /** Creates an object URL for the blob, revoking any previous one for the same path. */
+  private cacheImage(path: string, blob: Blob): void {
+    const previous = this.imageUrlCache.get(path);
+    if (previous) URL.revokeObjectURL(previous);
+    this.imageUrlCache.set(path, URL.createObjectURL(blob));
+  }
+
+  private resolveImageUrl(ref: string): string {
+    if (!ref.startsWith(LOCAL_IMAGE_PREFIX)) {
+      // Legacy entries stored a `blob:` URL, which is invalid after a reload.
+      return ref.startsWith('blob:') ? PLACEHOLDER_IMAGE : ref;
+    }
+    return this.imageUrlCache.get(ref.slice(LOCAL_IMAGE_PREFIX.length)) ?? PLACEHOLDER_IMAGE;
   }
 
   private getLocalNades(): Nade[] {

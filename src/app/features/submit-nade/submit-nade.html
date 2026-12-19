@@ -6,6 +6,7 @@
         Select Points
       </h2>
       <nz-select
+        nzDropdownClassName="submit-nade-dropdown"
         [ngModel]="selectedMapId()"
         (ngModelChange)="selectedMapId.set($event)"
         class="w-40 !rounded-none"
@@ -106,6 +107,7 @@
           <nz-form-label nzRequired>Agent</nz-form-label>
           <nz-form-control nzErrorTip="Please select an agent">
             <nz-select
+              nzDropdownClassName="submit-nade-dropdown"
               formControlName="agent"
               nzPlaceHolder="Select agent"
               nzShowSearch
@@ -121,9 +123,26 @@
         <nz-form-item>
           <nz-form-label nzRequired>Ability Slot</nz-form-label>
           <nz-form-control nzErrorTip="Please select ability">
-            <nz-select formControlName="ability" nzPlaceHolder="1-4" [nzDisabled]="loading()">
-              @for (a of abilities; track a) {
-                <nz-option [nzValue]="a" [nzLabel]="'Skill ' + a" />
+            <nz-select
+              nzDropdownClassName="submit-nade-dropdown"
+              formControlName="ability"
+              nzPlaceHolder="1-4"
+              [nzDisabled]="loading()"
+            >
+              @for (option of abilitySlots(); track option.slot) {
+                <nz-option
+                  [nzValue]="option.slot"
+                  [nzLabel]="option.label"
+                  [nzDisabled]="option.disabled"
+                  nzCustomContent
+                >
+                  <div class="flex items-center gap-2">
+                    @if (option.ability; as ability) {
+                      <img [src]="ability.icon" alt="" class="w-5 h-5 object-contain" />
+                    }
+                    <span>{{ option.label }}</span>
+                  </div>
+                </nz-option>
               }
             </nz-select>
           </nz-form-control>
@@ -134,6 +153,7 @@
         <nz-form-label nzRequired>Body Movements</nz-form-label>
         <nz-form-control nzErrorTip="Select at least one">
           <nz-select
+            nzDropdownClassName="submit-nade-dropdown"
             formControlName="movements"
             nzMode="multiple"
             nzPlaceHolder="Select movements"

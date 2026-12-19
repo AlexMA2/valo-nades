@@ -2,8 +2,8 @@
   class="w-full h-full border border-slate-400 group relative overflow-hidden text-white shadow-sm transition scale-100 ease-in-out hover:scale-[1.025]"
 >
   <a
-    class="absolute inset-0 plausible-event-name=Map+card plausible-event-map=Mirage"
-    [href]="'/' + map().id"
+    class="absolute inset-0"
+    [routerLink]="['/', map().id]"
     ><div class="h-full">
       <img
         aria-hidden="true"

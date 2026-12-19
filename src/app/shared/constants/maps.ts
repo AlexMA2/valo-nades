@@ -70,6 +70,12 @@ export const MAP_LIST: ValorantMap[] = [
   },
 
   {
+    id: MapEnum.SUMMIT,
+    name: 'Summit',
+    map: 'assets/valorant_radar_maps/Summit_minimap.webp',
+    background: 'assets/maps_loading_screen/Summit.webp',
+  },
+  {
     id: MapEnum.SUNSET,
     name: 'Sunset',
     map: 'assets/valorant_radar_maps/Sunset_minimap.webp',

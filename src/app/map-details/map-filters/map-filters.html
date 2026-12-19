@@ -34,17 +34,24 @@
       <nz-radio-group
         class="grid! grid-cols-auto @2xs:grid-cols-2 @sm:grid-cols-3 gap-1 h-[280px] overflow-y-auto w-full pr-2 custom-scrollbar"
         [formField]="filtersForm.agent"
+        cdkDropList
+        cdkDropListOrientation="mixed"
+        (cdkDropListDropped)="onAgentDrop($event)"
       >
-        @for (agent of agents; track agent.id) {
+        @for (agent of agents(); track agent.id) {
           <label
             nz-radio-button
             class="flex-1! !h-[56px] !flex !items-center !justify-start !px-4 group overflow-hidden transition-all"
             [nzValue]="agent.id"
+            cdkDrag
+            cdkDragPreviewContainer="parent"
+            [cdkDragStartDelay]="{ touch: 200, mouse: 0 }"
           >
             <div class="flex items-center gap-3 w-full h-full">
               <img
                 [src]="agent.avatar"
                 [alt]="agent.name"
+                draggable="false"
                 class="w-8 h-8 object-contain shrink-0"
               />
               <span
@@ -62,19 +69,35 @@
   <!-- Skills -->
   <div class="flex flex-col gap-2 mt-2">
     <h3 class="text-[15px] font-bold text-brand-light opacity-60">Skill</h3>
-    <div class="flex gap-2">
-      <nz-radio-group class="flex! w-full gap-1" [formField]="filtersForm.skill">
-        @for (skill of skills; track skill) {
-          <label
-            nz-radio-button
-            class="flex-1! !h-[56px] !flex !items-center !justify-center transition-all"
-            [nzValue]="skill"
-          >
-            <span class="text-xs font-black uppercase">Skill {{ skill }}</span>
-          </label>
-        }
-      </nz-radio-group>
-    </div>
+    @if (filtersForm.agent().value()) {
+      <div class="flex gap-2">
+        <nz-radio-group class="flex! w-full gap-1" [formField]="filtersForm.skill">
+          @for (skill of skills(); track skill.slot) {
+            <label
+              nz-radio-button
+              class="flex-1! !h-[56px] !flex !items-center !justify-center transition-all"
+              [nzValue]="skill.slot"
+              [nzDisabled]="skill.disabled"
+              [title]="
+                (skill.ability?.name ?? 'Skill ' + skill.slot) +
+                (skill.disabled ? ' (no lineup needed)' : '')
+              "
+            >
+              @if (skill.ability; as ability) {
+                <img [src]="ability.icon" [alt]="ability.name" class="w-8 h-8 object-contain" />
+              }
+            </label>
+          }
+        </nz-radio-group>
+      </div>
+    } @else {
+      <p
+        role="status"
+        class="m-0 h-[56px] flex items-center justify-center border border-dashed border-[#3e4952] text-sm font-bold text-brand-light/60"
+      >
+        Select an agent to see its skills
+      </p>
+    }
   </div>
 
   <div class="flex flex-col gap-2 mt-2">

@@ -10,6 +10,7 @@ import {
   EnvironmentOutline,
   AimOutline,
   CameraOutline,
+  ArrowLeftOutline,
 } from '@ant-design/icons-angular/icons';
 
 import { routes } from './app.routes';
@@ -28,6 +29,7 @@ export const appConfig: ApplicationConfig = {
       EnvironmentOutline,
       AimOutline,
       CameraOutline,
+      ArrowLeftOutline,
     ]),
     provideNadeProvider(),
   ],

@@ -17,5 +17,6 @@ export enum MapEnum {
   LOTUS = 'lotus',
   PEARL = 'pearl',
   SPLIT = 'split',
+  SUMMIT = 'summit',
   SUNSET = 'sunset',
 }

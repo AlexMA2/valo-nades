@@ -1,7 +1,10 @@
 import { inject, Injectable, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { NzUploadFile } from 'ng-zorro-antd/upload';
 import { forkJoin, map, Observable, switchMap } from 'rxjs';
+import { isLineupable } from '@constants/ability.helper';
+import { AgentEnum } from '@constants/agents';
 import { NADE_PROVIDER } from '@data-access/supabase/nade.provider';
 import { ProviderResult } from '@data-access/supabase/nade-provider.interface';
 import { MapEnum } from '@models/map.model';
@@ -11,9 +14,8 @@ import { Position } from '@models/position.model';
 type SelectingType = 'position' | 'target';
 type ImagePrefix = 'pos' | 'aim';
 
-@Injectable({
-  providedIn: 'root',
-})
+/** Scoped to SubmitNade (see its `providers`) so the form starts clean on every visit. */
+@Injectable()
 export class SubmitNadeFacade {
   private readonly nadeProvider = inject(NADE_PROVIDER);
   private readonly fb = inject(FormBuilder);
@@ -37,6 +39,17 @@ export class SubmitNadeFacade {
     positionImg: ['', [Validators.required]],
     aimImg: ['', [Validators.required]],
   });
+
+  constructor() {
+    this.validateForm.controls['agent'].valueChanges
+      .pipe(takeUntilDestroyed())
+      .subscribe((agent: AgentEnum | null) => {
+        const ability = this.validateForm.controls['ability'];
+        if (agent && ability.value && !isLineupable(agent, ability.value)) {
+          ability.reset();
+        }
+      });
+  }
 
   readonly beforeUploadPos = (file: NzUploadFile): boolean => {
     this.positionFileList.set([file]);
