@@ -7,6 +7,7 @@
   --color-brand-accent: #16212b;
   --color-val-gray: #8b978f;
   --color-val-green: #a6f9d6;
+  --color-text-primary: #0f1923;
 }
 
 :root {
@@ -169,4 +170,20 @@ h6,
   max-width: 1200px !important;
   margin-left: auto !important;
   margin-right: auto !important;
+}
+
+.ant-notification-notice-message {
+  & > div {
+    color: #0f1923 !important;
+  }
+}
+
+.ant-notification-notice-description {
+  & > div {
+    color: #0f1923 !important;
+  }
+}
+
+.ant-notification-notice-close-x {
+  color: #0f1923 !important;
 }

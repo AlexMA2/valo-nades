@@ -30,6 +30,8 @@ export interface CreateNade {
   metadata: NadeMetadata;
   ability: 1 | 2 | 3 | 4;
   agent: AgentEnum;
+  // decimal seconds
+  duration?: number;
 }
 
 export interface NadeMetadata {

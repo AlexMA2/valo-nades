@@ -1,15 +1,15 @@
-import { Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { ValorantMap } from '@models/map.model';
 
 @Component({
   selector: 'app-map-card',
-  imports: [],
   templateUrl: './map-card.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'block',
   },
 })
 export class MapCard {
-  map = input.required<ValorantMap>();
-  count = input<number>();
+  readonly map = input.required<ValorantMap>();
+  readonly count = input<number>();
 }

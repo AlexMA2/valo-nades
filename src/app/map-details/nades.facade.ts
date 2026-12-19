@@ -1,27 +1,32 @@
 import { inject, Injectable, signal, computed } from '@angular/core';
-import { Supabase } from '@data-access/supabase/supabase';
-import { Nade } from '@models/nade.model';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { switchMap, filter, map, tap } from 'rxjs';
+import { AgentEnum } from '@constants/agents';
+import { NADE_PROVIDER } from '@data-access/supabase/nade.provider';
+import { MapEnum } from '@models/map.model';
+import { Nade } from '@models/nade.model';
+
+/** Max % distance (on both axes) for two targets to be grouped together. */
+const TARGET_GROUP_THRESHOLD = 1.8;
 
 @Injectable({
   providedIn: 'root',
 })
 export class NadesFacade {
-  private supabase = inject(Supabase);
+  private readonly nadeProvider = inject(NADE_PROVIDER);
 
   // Filter State
-  selectedMap = signal<string | null>(null);
-  selectedAgent = signal<string | null>(null);
-  selectedAbility = signal<number | null>(null);
+  readonly selectedMap = signal<MapEnum | null>(null);
+  readonly selectedAgent = signal<AgentEnum | null>(null);
+  readonly selectedAbility = signal<number | null>(null);
 
   // Selection State
-  selectedTargetGroup = signal<Nade[] | null>(null);
+  readonly selectedTargetGroup = signal<Nade[] | null>(null);
 
-  loading = signal(false);
+  readonly loading = signal(false);
 
   // Derived: The actual nades list
-  allNades = toSignal(
+  readonly allNades = toSignal(
     toObservable(
       computed(() => ({
         mapId: this.selectedMap(),
@@ -35,26 +40,26 @@ export class NadesFacade {
         this.selectedTargetGroup.set(null); // Reset selection when filters change
       }),
       switchMap((filters) =>
-        this.supabase.getNades(filters.mapId!, filters.agent!, filters.ability!),
+        this.nadeProvider.getNades(filters.mapId!, filters.agent!, filters.ability!),
       ),
+      // TODO: `|| res` returns the whole response object when `data` is null (error case).
+      map((res: any) => (res.data as Nade[]) || res || []),
       tap(() => this.loading.set(false)),
-      map((res) => (res.data as Nade[]) || []),
     ),
     { initialValue: [] as Nade[] },
   );
 
-  // Cluster nades by target proximity (~2% threshold)
-  groupedTargets = computed(() => {
+  // Cluster nades by target proximity
+  readonly groupedTargets = computed(() => {
     const list = this.allNades();
     const clusters: Nade[][] = [];
-    const threshold = 1.8; // % distance for grouping
 
     list.forEach((nade) => {
       const cluster = clusters.find((c) => {
         const center = c[0].target;
         return (
-          Math.abs(center.x - nade.target.x) <= threshold &&
-          Math.abs(center.y - nade.target.y) <= threshold
+          Math.abs(center.x - nade.target.x) <= TARGET_GROUP_THRESHOLD &&
+          Math.abs(center.y - nade.target.y) <= TARGET_GROUP_THRESHOLD
         );
       });
 
@@ -68,21 +73,21 @@ export class NadesFacade {
     return clusters;
   });
 
-  positionsForSelectedTarget = computed(() => this.selectedTargetGroup() || []);
+  readonly positionsForSelectedTarget = computed(() => this.selectedTargetGroup() || []);
 
-  setMap(mapId: string) {
+  setMap(mapId: MapEnum): void {
     this.selectedMap.set(mapId);
   }
 
-  setAgent(agentId: string) {
+  setAgent(agentId: AgentEnum): void {
     this.selectedAgent.set(agentId);
   }
 
-  setAbility(ability: number) {
+  setAbility(ability: number): void {
     this.selectedAbility.set(ability);
   }
 
-  toggleTargetGroup(group: Nade[]) {
+  toggleTargetGroup(group: Nade[]): void {
     if (this.selectedTargetGroup() === group) {
       this.selectedTargetGroup.set(null);
     } else {
@@ -90,7 +95,6 @@ export class NadesFacade {
     }
   }
 
-  toggleFavorite(nade: Nade) {
-    console.log('TODO: Toggle favorite for nade', nade.id);
-  }
+  // TODO: Toggle favorite for nade.id
+  toggleFavorite(nade: Nade): void {}
 }

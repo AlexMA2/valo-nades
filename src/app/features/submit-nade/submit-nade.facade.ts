@@ -1,32 +1,35 @@
-import { MapEnum } from '@models/map.model';
-import { BodyMovement, CreateNade } from '@models/nade.model';
 import { inject, Injectable, signal } from '@angular/core';
-
-import { Supabase } from '@data-access/supabase/supabase';
-import { forkJoin, map, Observable, switchMap } from 'rxjs';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { NzUploadFile } from 'ng-zorro-antd/upload';
+import { forkJoin, map, Observable, switchMap } from 'rxjs';
+import { NADE_PROVIDER } from '@data-access/supabase/nade.provider';
+import { ProviderResult } from '@data-access/supabase/nade-provider.interface';
+import { MapEnum } from '@models/map.model';
+import { BodyMovement, CreateNade } from '@models/nade.model';
+import { Position } from '@models/position.model';
+
+type SelectingType = 'position' | 'target';
+type ImagePrefix = 'pos' | 'aim';
 
 @Injectable({
   providedIn: 'root',
 })
 export class SubmitNadeFacade {
-  private supabase = inject(Supabase);
-
-  private fb = inject(FormBuilder);
+  private readonly nadeProvider = inject(NADE_PROVIDER);
+  private readonly fb = inject(FormBuilder);
 
   // Points selection state
-  selectingType = signal<'position' | 'target' | null>(null);
-  position = signal<{ x: number; y: number } | null>(null);
-  target = signal<{ x: number; y: number } | null>(null);
+  readonly selectingType = signal<SelectingType | null>(null);
+  readonly position = signal<Position | null>(null);
+  readonly target = signal<Position | null>(null);
 
-  positionFileList = signal<NzUploadFile[]>([]);
-  aimFileList = signal<NzUploadFile[]>([]);
+  readonly positionFileList = signal<NzUploadFile[]>([]);
+  readonly aimFileList = signal<NzUploadFile[]>([]);
 
-  positionPreview = signal<string | null>(null);
-  aimPreview = signal<string | null>(null);
+  readonly positionPreview = signal<string | null>(null);
+  readonly aimPreview = signal<string | null>(null);
 
-  validateForm: FormGroup = this.fb.group({
+  readonly validateForm: FormGroup = this.fb.group({
     agent: [null, [Validators.required]],
     ability: [null, [Validators.required]],
     movements: [[BodyMovement.STAND], [Validators.required]],
@@ -35,45 +38,36 @@ export class SubmitNadeFacade {
     aimImg: ['', [Validators.required]],
   });
 
-  beforeUploadPos = (file: NzUploadFile): boolean => {
+  readonly beforeUploadPos = (file: NzUploadFile): boolean => {
     this.positionFileList.set([file]);
     this.validateForm.get('positionImg')?.setValue(file.name);
-
-    const reader = new FileReader();
-    reader.onload = () => this.positionPreview.set(reader.result as string);
-    reader.readAsDataURL(file as any);
-
+    this.readPreview(file, (url) => this.positionPreview.set(url));
     return false;
   };
 
-  beforeUploadAim = (file: NzUploadFile): boolean => {
+  readonly beforeUploadAim = (file: NzUploadFile): boolean => {
     this.aimFileList.set([file]);
     this.validateForm.get('aimImg')?.setValue(file.name);
-
-    const reader = new FileReader();
-    reader.onload = () => this.aimPreview.set(reader.result as string);
-    reader.readAsDataURL(file as any);
-
+    this.readPreview(file, (url) => this.aimPreview.set(url));
     return false;
   };
 
-  saveNade(mapId: MapEnum): Observable<any> {
-    // forkJoin will wait for both uploads to complete
-    const posFile = this.positionFileList()[0] as any as File;
-    const aimFile = this.aimFileList()[0] as any as File;
+  saveNade(mapId: MapEnum): Observable<ProviderResult<unknown>> {
+    // nz-upload hands the raw File object to nzBeforeUpload
+    const posFile = this.positionFileList()[0] as unknown as File;
+    const aimFile = this.aimFileList()[0] as unknown as File;
 
+    // forkJoin will wait for both uploads to complete
     return forkJoin({
       posUrl: this.uploadImage(mapId, posFile, 'pos'),
       aimUrl: this.uploadImage(mapId, aimFile, 'aim'),
     }).pipe(
-      switchMap((urls: any) => {
-        const posUrl = urls.posUrl as string;
-        const aimUrl = urls.aimUrl as string;
+      switchMap(({ posUrl, aimUrl }) => {
         const formValue = this.validateForm.value;
         const nadeData: CreateNade = {
           map: mapId,
           agent: formValue.agent,
-          ability: formValue.ability as 1 | 2 | 3 | 4,
+          ability: formValue.ability as CreateNade['ability'],
           position: this.position()!,
           target: this.target()!,
           metadata: {
@@ -82,7 +76,7 @@ export class SubmitNadeFacade {
             movements: formValue.movements,
           },
         };
-        return this.supabase.createNade(nadeData);
+        return this.nadeProvider.createNade(nadeData);
       }),
     );
   }
@@ -95,26 +89,34 @@ export class SubmitNadeFacade {
     const x = ((event.clientX - rect.left) / rect.width) * 100;
     const y = ((event.clientY - rect.top) / rect.height) * 100;
 
-    const boundedX = Math.max(0, Math.min(100, x));
-    const boundedY = Math.max(0, Math.min(100, y));
+    const point: Position = {
+      x: Math.max(0, Math.min(100, x)),
+      y: Math.max(0, Math.min(100, y)),
+    };
 
     if (this.selectingType() === 'position') {
-      this.position.set({ x: boundedX, y: boundedY });
+      this.position.set(point);
     } else {
-      this.target.set({ x: boundedX, y: boundedY });
+      this.target.set(point);
     }
     this.selectingType.set(null);
   }
 
-  private uploadImage(mapId: string, file: File, prefix: string): any {
+  private readPreview(file: NzUploadFile, onLoad: (dataUrl: string) => void): void {
+    const reader = new FileReader();
+    reader.onload = () => onLoad(reader.result as string);
+    reader.readAsDataURL(file as unknown as Blob);
+  }
+
+  private uploadImage(mapId: string, file: File, prefix: ImagePrefix): Observable<string> {
     const timestamp = new Date().getTime();
     const fileName = `${prefix}_${mapId}_${timestamp}`;
     const filePath = `${mapId.toLowerCase()}/${fileName}`;
 
-    return this.supabase.uploadImage(file, filePath).pipe(
+    return this.nadeProvider.uploadImage(file, filePath).pipe(
       map((res) => {
         if (res.error) throw res.error;
-        return this.supabase.getPublicUrl(filePath);
+        return this.nadeProvider.getPublicUrl(filePath);
       }),
     );
   }

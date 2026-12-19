@@ -1,20 +1,20 @@
-import { Component, input, output } from '@angular/core';
-import { Agent } from '../../models';
+import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
+import { Agent } from '@models/agent.model';
 
 @Component({
   selector: 'app-agent-card',
-  imports: [],
   templateUrl: './agent-card.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AgentCard {
-  agent = input.required<Agent>();
+  readonly agent = input.required<Agent>();
 
-  isSelected = input<boolean>();
-  isBlocked = input<boolean>();
+  readonly isSelected = input<boolean>();
+  readonly isBlocked = input<boolean>();
 
-  selectAgent = output<Agent>();
+  readonly selectAgent = output<Agent>();
 
-  onSelectAgent(agent: Agent) {
+  protected onSelectAgent(agent: Agent): void {
     this.selectAgent.emit(agent);
   }
 }

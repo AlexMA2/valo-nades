@@ -12,24 +12,10 @@
         [nzDisabled]="loading()"
       >
         @for (map of maps; track map.id) {
-          <nz-option [nzValue]="map.id" [nzLabel]="map.name"></nz-option>
+          <nz-option [nzValue]="map.id" [nzLabel]="map.name" />
         }
       </nz-select>
     </div>
-
-    <!-- Instruction Bar -->
-    @if (facade.selectingType()) {
-      <div class="bg-brand-red/10 border border-brand-red p-3 text-center skew-x-[-10deg]">
-        <div class="skew-x-[10deg]">
-          <span class="text-brand-red font-black uppercase tracking-widest text-xs"
-            >Instruction:</span
-          >
-          <span class="text-brand-light font-bold uppercase text-xs ml-2"
-            >Click on the map to set <strong>{{ facade.selectingType() }}</strong></span
-          >
-        </div>
-      </div>
-    }
 
     <div
       class="relative w-full aspect-square max-w-[600px] bg-brand-dark overflow-hidden shadow-2xl group cursor-crosshair mx-auto"
@@ -42,22 +28,26 @@
       />
 
       <!-- Markers -->
-      @if (facade.position()) {
+      @if (facade.position(); as position) {
         <div
-          [style.left.%]="facade.position()!.x"
-          [style.top.%]="facade.position()!.y"
-          class="absolute -translate-x-1/2 -translate-y-1/2 w-6 h-6 bg-val-green rounded-full border-2 border-white shadow-lg pointer-events-none flex items-center justify-center animate-pulse"
+          [style.left.%]="position.x"
+          [style.top.%]="position.y"
+          nz-tooltip
+          nzTooltipTitle="Where you stand"
+          class="absolute -translate-x-1/2 -translate-y-1/2 animate-pulse"
         >
-          <span class="text-[10px] font-black text-brand-dark">P</span>
+          <app-crosshair color="#a6f9d6" />
         </div>
       }
-      @if (facade.target()) {
+      @if (facade.target(); as target) {
         <div
-          [style.left.%]="facade.target()!.x"
-          [style.top.%]="facade.target()!.y"
-          class="absolute -translate-x-1/2 -translate-y-1/2 w-6 h-6 bg-brand-red rounded-full border-2 border-white shadow-lg pointer-events-none flex items-center justify-center animate-pulse"
+          [style.left.%]="target.x"
+          [style.top.%]="target.y"
+          nz-tooltip
+          nzTooltipTitle="Where it lands"
+          class="absolute -translate-x-1/2 -translate-y-1/2"
         >
-          <span class="text-[10px] font-black text-white">T</span>
+          <app-crosshair color="#ff4655" />
         </div>
       }
     </div>
@@ -72,7 +62,7 @@
         (click)="facade.selectingType.set('position')"
         [disabled]="loading()"
       >
-        <i nz-icon nzType="environment" nzTheme="outline"></i>
+        <nz-icon nzType="environment" nzTheme="outline" />
         Set Position
       </button>
       <button
@@ -83,7 +73,7 @@
         (click)="facade.selectingType.set('target')"
         [disabled]="loading()"
       >
-        <i nz-icon nzType="aim" nzTheme="outline"></i>
+        <nz-icon nzType="aim" nzTheme="outline" />
         Set Target
       </button>
     </div>
@@ -91,8 +81,8 @@
     <div
       class="p-4 bg-white/5 border-l-4 border-brand-red text-xs uppercase font-bold tracking-wider text-val-gray space-y-1"
     >
-      <p><span class="text-val-green">Position (P):</span> Where you stand.</p>
-      <p><span class="text-brand-red">Target (T):</span> Where it lands.</p>
+      <p><span class="text-val-green">Position:</span> Where you stand.</p>
+      <p><span class="text-brand-red">Target:</span> Where it lands.</p>
     </div>
   </div>
 
@@ -121,8 +111,8 @@
               nzShowSearch
               [nzDisabled]="loading()"
             >
-              @for (agent of agents; track $index) {
-                <nz-option [nzValue]="agent.id" [nzLabel]="agent.name"></nz-option>
+              @for (agent of agents; track agent.id) {
+                <nz-option [nzValue]="agent.id" [nzLabel]="agent.name" />
               }
             </nz-select>
           </nz-form-control>
@@ -132,8 +122,8 @@
           <nz-form-label nzRequired>Ability Slot</nz-form-label>
           <nz-form-control nzErrorTip="Please select ability">
             <nz-select formControlName="ability" nzPlaceHolder="1-4" [nzDisabled]="loading()">
-              @for (a of abilities; track $index) {
-                <nz-option [nzValue]="a" [nzLabel]="'Skill ' + a"></nz-option>
+              @for (a of abilities; track a) {
+                <nz-option [nzValue]="a" [nzLabel]="'Skill ' + a" />
               }
             </nz-select>
           </nz-form-control>
@@ -149,8 +139,8 @@
             nzPlaceHolder="Select movements"
             [nzDisabled]="loading()"
           >
-            @for (m of movements; track $index) {
-              <nz-option [nzValue]="m" [nzLabel]="m | titlecase"></nz-option>
+            @for (m of movements; track m) {
+              <nz-option [nzValue]="m" [nzLabel]="m | titlecase" />
             }
           </nz-select>
         </nz-form-control>
@@ -168,14 +158,16 @@
               [nzFileList]="facade.positionFileList()"
               [nzDisabled]="loading()"
             >
-              @if (facade.positionPreview()) {
+              @if (facade.positionPreview(); as preview) {
                 <div class="relative">
-                  <img [src]="facade.positionPreview()" class="w-full h-24 object-cover" />
+                  <img [src]="preview" alt="Position preview" class="w-full h-24 object-cover" />
                 </div>
               } @else {
                 <div class="py-4">
-                  <i nz-icon nzType="camera" class="text-2xl opacity-20"></i>
-                  <p class="text-[10px] uppercase font-bold opacity-40 mt-2">Upload Position</p>
+                  <nz-icon nzType="camera" class="text-2xl opacity-20 text-slate-800!" />
+                  <p class="text-[10px] uppercase font-bold opacity-40 mt-2 text-slate-800!">
+                    Upload Position
+                  </p>
                 </div>
               }
             </nz-upload>
@@ -193,14 +185,16 @@
               [nzFileList]="facade.aimFileList()"
               [nzDisabled]="loading()"
             >
-              @if (facade.aimPreview()) {
+              @if (facade.aimPreview(); as preview) {
                 <div class="relative">
-                  <img [src]="facade.aimPreview()" class="w-full h-24 object-cover" />
+                  <img [src]="preview" alt="Lineup preview" class="w-full h-24 object-cover" />
                 </div>
               } @else {
                 <div class="py-4">
-                  <i nz-icon nzType="aim" class="text-2xl opacity-20"></i>
-                  <p class="text-[10px] uppercase font-bold opacity-40 mt-2">Upload Lineup</p>
+                  <nz-icon nzType="aim" class="text-2xl opacity-20 text-slate-800!" />
+                  <p class="text-[10px] uppercase font-bold opacity-40 mt-2 text-slate-800!">
+                    Upload Lineup
+                  </p>
                 </div>
               }
             </nz-upload>
@@ -220,6 +214,7 @@
         </button>
         <button
           nz-button
+          type="submit"
           nzType="primary"
           [nzLoading]="loading()"
           class="flex-[2] !h-14 !rounded-none bg-brand-red !border-none font-bold uppercase italic shadow-lg hover:brightness-110 active:scale-95 transition-all"

@@ -1,0 +1,37 @@
+.crosshair-container {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.line {
+  position: absolute;
+  background-color: var(--ch-color);
+}
+
+.vertical {
+  width: 2px;
+  height: calc((var(--ch-length) * 2) + (var(--ch-gap) * 2));
+  background: linear-gradient(
+    to bottom,
+    var(--ch-color) 0,
+    var(--ch-color) var(--ch-length),
+    transparent var(--ch-length),
+    transparent calc(var(--ch-length) + (var(--ch-gap) * 2)),
+    var(--ch-color) calc(var(--ch-length) + (var(--ch-gap) * 2))
+  );
+}
+
+.horizontal {
+  height: 2px;
+  width: calc((var(--ch-length) * 2) + (var(--ch-gap) * 2));
+  background: linear-gradient(
+    to right,
+    var(--ch-color) 0,
+    var(--ch-color) var(--ch-length),
+    transparent var(--ch-length),
+    transparent calc(var(--ch-length) + (var(--ch-gap) * 2)),
+    var(--ch-color) calc(var(--ch-length) + (var(--ch-gap) * 2))
+  );
+}

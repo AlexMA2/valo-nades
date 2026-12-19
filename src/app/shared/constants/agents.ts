@@ -29,10 +29,7 @@ export enum AgentEnum {
   VYSE = 'Vyse',
   WAYLAY = 'Waylay',
   YORU = 'Yoru',
-  SENTINEL = 'Sentinel',
-  CONTROLLER = 'Controller',
-  INITIATOR = 'Initiator',
-  DUELIST = 'Duelist',
+  MIKS = 'Miks',
 }
 
 export const AGENTS: Agent[] = [

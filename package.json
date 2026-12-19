@@ -40,6 +40,7 @@
     "@supabase/supabase-js": "^2.98.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "dexie": "^4.3.0",
     "es-toolkit": "^1.44.0",
     "lucide-angular": "^0.575.0",
     "ng-zorro-antd": "^21.1.0",

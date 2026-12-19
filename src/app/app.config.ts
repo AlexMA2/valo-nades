@@ -13,6 +13,7 @@ import {
 } from '@ant-design/icons-angular/icons';
 
 import { routes } from './app.routes';
+import { provideNadeProvider } from './shared/data-access/supabase/nade.provider';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -28,5 +29,6 @@ export const appConfig: ApplicationConfig = {
       AimOutline,
       CameraOutline,
     ]),
+    provideNadeProvider(),
   ],
 };

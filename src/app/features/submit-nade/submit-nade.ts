@@ -1,68 +1,61 @@
 import { TitleCasePipe } from '@angular/common';
-import { Component, computed, inject, signal } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import {
-  FormBuilder,
-  FormGroup,
-  FormsModule,
-  ReactiveFormsModule,
-  Validators,
-} from '@angular/forms';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { AGENTS } from '@constants/agents';
-import { MAP_LIST } from '@constants/maps';
-import { MapEnum } from '@models/map.model';
-import { BodyMovement, CreateNade } from '@models/nade.model';
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import { NzFormModule } from 'ng-zorro-antd/form';
 import { NzIconModule } from 'ng-zorro-antd/icon';
-import { NzInputModule } from 'ng-zorro-antd/input';
 import { NzNotificationService } from 'ng-zorro-antd/notification';
 import { NzSelectModule } from 'ng-zorro-antd/select';
-import { NzUploadFile, NzUploadModule } from 'ng-zorro-antd/upload';
-import { forkJoin, map, of, switchMap } from 'rxjs';
+import { NzTooltipDirective } from 'ng-zorro-antd/tooltip';
+import { NzUploadModule } from 'ng-zorro-antd/upload';
+import { Crosshair } from '@components/crosshair/crosshair';
+import { AGENTS } from '@constants/agents';
+import { MAP_LIST } from '@constants/maps';
+import { MapEnum } from '@models/map.model';
+import { BodyMovement } from '@models/nade.model';
 import { SubmitNadeFacade } from './submit-nade.facade';
 
 @Component({
   selector: 'app-submit-nade',
-  standalone: true,
   imports: [
     FormsModule,
     ReactiveFormsModule,
     NzFormModule,
-    NzInputModule,
     NzSelectModule,
     NzButtonModule,
     NzIconModule,
     NzUploadModule,
     TitleCasePipe,
+    Crosshair,
+    NzTooltipDirective,
   ],
   templateUrl: './submit-nade.html',
-  styleUrls: ['./submit-nade.scss'],
+  styleUrl: './submit-nade.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'flex-1 flex flex-col min-h-0 w-full p-6 bg-[#0F0A1E] text-white overflow-auto',
   },
 })
 export class SubmitNade {
-  private route = inject(ActivatedRoute);
-  private router = inject(Router);
-  private notification = inject(NzNotificationService);
-  public facade = inject(SubmitNadeFacade);
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+  private readonly notification = inject(NzNotificationService);
+  protected readonly facade = inject(SubmitNadeFacade);
 
-  maps = MAP_LIST;
-  agents = AGENTS;
-  movements = Object.values(BodyMovement);
-  abilities = [1, 2, 3, 4];
+  protected readonly maps = MAP_LIST;
+  protected readonly agents = AGENTS;
+  protected readonly movements = Object.values(BodyMovement);
+  protected readonly abilities = [1, 2, 3, 4] as const;
 
   // Map selection state
-  mapParam = toSignal(this.route.paramMap);
-  selectedMapId = signal<MapEnum>(MapEnum.ICEBOX);
+  protected readonly selectedMapId = signal<MapEnum>(MapEnum.ICEBOX);
 
-  selectedMap = computed(() => {
-    return this.maps.find((m) => m.id === this.selectedMapId()) || this.maps[0];
-  });
+  protected readonly selectedMap = computed(
+    () => this.maps.find((m) => m.id === this.selectedMapId()) || this.maps[0],
+  );
 
-  loading = signal(false);
+  protected readonly loading = signal(false);
 
   constructor() {
     const initialMap = this.route.snapshot.paramMap.get('mapId') as MapEnum;
@@ -71,15 +64,11 @@ export class SubmitNade {
     }
   }
 
-  onMapClick(event: MouseEvent): void {
+  protected onMapClick(event: MouseEvent): void {
     this.facade.onMapClick(event);
   }
 
-  beforeUploadPos = this.facade.beforeUploadPos;
-
-  beforeUploadAim = this.facade.beforeUploadAim;
-
-  submitForm(): void {
+  protected submitForm(): void {
     if (!this.facade.validateForm.valid || !this.facade.position() || !this.facade.target()) {
       this.onInvalidData();
       return;
@@ -94,7 +83,6 @@ export class SubmitNade {
           this.notification.error('Error', result.error.message);
         } else {
           this.notification.success('Success', 'Nade submitted successfully!');
-          //this.router.navigate(['/', this.selectedMapId()]);
         }
       },
       error: (err) => {
@@ -120,7 +108,7 @@ export class SubmitNade {
     }
   }
 
-  cancel(): void {
+  protected cancel(): void {
     this.router.navigate(['/', this.selectedMapId()]);
   }
 }
