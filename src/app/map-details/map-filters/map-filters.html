@@ -1,35 +1,30 @@
+@let selectedSkill = selectedSkillInfo();
+
 <div class="flex flex-col gap-6 pt-4 w-full">
   <h1 class="text-3xl font-black text-brand-light italic mb-2 tracking-tight">
     {{ currentMap().name }}
   </h1>
 
-  <button
-    nz-button
-    nzType="primary"
-    class="w-full bg-brand-red border-none rounded-none py-6 uppercase font-bold text-lg italic shadow-lg hover:brightness-110 active:scale-95 transition-all"
-    type="button"
-    (click)="onSubmitNade()"
-  >
-    Submit nade
-  </button>
-
-  <!-- Favorites Switch -->
-  <div class="flex items-center gap-3">
-    <nz-switch
-      [formField]="filtersForm.onlyFavorites"
-      [nzCheckedChildren]="checkedTemplate"
-      [nzUnCheckedChildren]="unCheckedTemplate"
-    />
-    <ng-template #checkedTemplate><nz-icon nzType="star" nzTheme="fill" /></ng-template>
-    <ng-template #unCheckedTemplate><nz-icon nzType="star" nzTheme="outline" /></ng-template>
-    <span class="text-[15px] font-bold text-brand-light">Favorites</span>
+  <!-- Map: first, so switching maps between matches is one click away -->
+  <div class="flex flex-col gap-2">
+    <h3 id="map-filter-label" class="text-[15px] font-bold text-brand-light opacity-60">Map</h3>
+    <div class="relative w-full">
+      <nz-select class="w-full" aria-labelledby="map-filter-label" [formField]="filtersForm.map">
+        @for (map of maps; track map.id) {
+          <nz-option [nzValue]="map.id" [nzLabel]="map.name" />
+        }
+      </nz-select>
+    </div>
   </div>
 
   <!-- Radiante / Agents Grid -->
   <div class="flex flex-col gap-2 mt-2">
-    <h3 class="text-[15px] font-bold text-brand-light opacity-60 uppercase tracking-widest">
-      Radiante
-    </h3>
+    <div class="flex items-baseline justify-between gap-2">
+      <h3 class="text-[15px] font-bold text-brand-light opacity-60 uppercase tracking-widest">
+        Radiante
+      </h3>
+      <span class="text-xs font-bold text-brand-light/50">Drag to reorder</span>
+    </div>
     <div class="@container flex gap-4 w-full">
       <nz-radio-group
         class="grid! grid-cols-auto @2xs:grid-cols-2 @sm:grid-cols-3 gap-1 h-[280px] overflow-y-auto w-full pr-2 custom-scrollbar"
@@ -83,6 +78,9 @@
                 (skill.disabled ? ' (no lineup needed)' : '')
               "
             >
+              <span class="absolute top-0.5 left-1.5 text-[10px] font-bold leading-none opacity-60">
+                {{ skill.key }}
+              </span>
               @if (skill.ability; as ability) {
                 <img [src]="ability.icon" [alt]="ability.name" class="w-8 h-8 object-contain" />
               }
@@ -90,6 +88,9 @@
           }
         </nz-radio-group>
       </div>
+      <p role="status" class="m-0 text-sm font-bold uppercase tracking-widest text-brand-light/80">
+        {{ selectedSkill ? selectedSkill.name : 'Pick a skill with lineups' }}
+      </p>
     } @else {
       <p
         role="status"
@@ -100,14 +101,25 @@
     }
   </div>
 
-  <div class="flex flex-col gap-2 mt-2">
-    <h3 class="text-[15px] font-bold text-brand-light opacity-60">Map</h3>
-    <div class="relative w-full">
-      <nz-select class="w-full" [formField]="filtersForm.map">
-        @for (map of maps; track map.id) {
-          <nz-option [nzValue]="map.id" [nzLabel]="map.name" />
-        }
-      </nz-select>
-    </div>
+  <!-- Favorites Switch -->
+  <div class="flex items-center gap-3">
+    <nz-switch
+      [formField]="filtersForm.onlyFavorites"
+      [nzCheckedChildren]="checkedTemplate"
+      [nzUnCheckedChildren]="unCheckedTemplate"
+    />
+    <ng-template #checkedTemplate><nz-icon nzType="star" nzTheme="fill" /></ng-template>
+    <ng-template #unCheckedTemplate><nz-icon nzType="star" nzTheme="outline" /></ng-template>
+    <span class="text-[15px] font-bold text-brand-light">Only my favorites</span>
   </div>
+
+  <button
+    nz-button
+    nzType="primary"
+    class="w-full bg-brand-red border-none rounded-none py-6 uppercase font-bold text-lg italic shadow-lg hover:brightness-110 active:scale-95 transition-all"
+    type="button"
+    (click)="onSubmitNade()"
+  >
+    Submit nade
+  </button>
 </div>

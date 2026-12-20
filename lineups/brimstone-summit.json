@@ -1,0 +1,572 @@
+{
+  "imagesDir": "./captures",
+  "lineups": [
+    {
+      "id": "brimstone-summit-b-default-01",
+      "title": "B site default plant – molly #1 (Medium)",
+      "map": "summit",
+      "agent": "Brimstone",
+      "ability": "Q",
+      "position": {
+        "x": 21.3,
+        "y": 52.5
+      },
+      "target": {
+        "x": 7.0,
+        "y": 31.5
+      },
+      "positionImg": "summit/brimstone-summit-b-default-01-pos.png",
+      "aimImg": "summit/brimstone-summit-b-default-01-aim.png",
+      "movements": [
+        "stand"
+      ],
+      "extra": {
+        "confidence": "medium",
+        "difficulty": "medium",
+        "video": "brimstone-summit.mp4",
+        "positionSecond": 44,
+        "aimSecond": 54
+      }
+    },
+    {
+      "id": "brimstone-summit-b-default-02",
+      "title": "B site default plant – molly #2 (Easy)",
+      "map": "summit",
+      "agent": "Brimstone",
+      "ability": "Q",
+      "position": {
+        "x": 29.8,
+        "y": 60.8
+      },
+      "target": {
+        "x": 7.0,
+        "y": 31.5
+      },
+      "positionImg": "summit/brimstone-summit-b-default-02-pos.png",
+      "aimImg": "summit/brimstone-summit-b-default-02-aim.png",
+      "movements": [
+        "stand"
+      ],
+      "extra": {
+        "confidence": "medium",
+        "difficulty": "easy",
+        "video": "brimstone-summit.mp4",
+        "positionSecond": 76,
+        "aimSecond": 86
+      }
+    },
+    {
+      "id": "brimstone-summit-b-default-03",
+      "title": "B site default plant – molly #3 (Easy)",
+      "map": "summit",
+      "agent": "Brimstone",
+      "ability": "Q",
+      "position": {
+        "x": 48.9,
+        "y": 36.3
+      },
+      "target": {
+        "x": 7.0,
+        "y": 31.5
+      },
+      "positionImg": "summit/brimstone-summit-b-default-03-pos.png",
+      "aimImg": "summit/brimstone-summit-b-default-03-aim.png",
+      "movements": [
+        "stand"
+      ],
+      "extra": {
+        "confidence": "medium",
+        "difficulty": "easy",
+        "video": "brimstone-summit.mp4",
+        "positionSecond": 106,
+        "aimSecond": 112
+      }
+    },
+    {
+      "id": "brimstone-summit-b-default-04",
+      "title": "B site default plant – molly #4 (Easy)",
+      "map": "summit",
+      "agent": "Brimstone",
+      "ability": "Q",
+      "position": {
+        "x": 34.9,
+        "y": 18.4
+      },
+      "target": {
+        "x": 7.0,
+        "y": 31.5
+      },
+      "positionImg": "summit/brimstone-summit-b-default-04-pos.png",
+      "aimImg": "summit/brimstone-summit-b-default-04-aim.png",
+      "movements": [
+        "stand"
+      ],
+      "extra": {
+        "confidence": "medium",
+        "difficulty": "easy",
+        "video": "brimstone-summit.mp4",
+        "positionSecond": 130,
+        "aimSecond": 142
+      }
+    },
+    {
+      "id": "brimstone-summit-b-default-05",
+      "title": "B site default plant – molly #5 (Hard)",
+      "map": "summit",
+      "agent": "Brimstone",
+      "ability": "Q",
+      "position": {
+        "x": 34.8,
+        "y": 19.9
+      },
+      "target": {
+        "x": 7.0,
+        "y": 31.5
+      },
+      "positionImg": "summit/brimstone-summit-b-default-05-pos.png",
+      "aimImg": "summit/brimstone-summit-b-default-05-aim.png",
+      "movements": [
+        "stand"
+      ],
+      "extra": {
+        "confidence": "medium",
+        "difficulty": "hard",
+        "video": "brimstone-summit.mp4",
+        "positionSecond": 160,
+        "aimSecond": 174
+      }
+    },
+    {
+      "id": "brimstone-summit-b-default-06",
+      "title": "B site default plant – molly #6 (Easy)",
+      "map": "summit",
+      "agent": "Brimstone",
+      "ability": "Q",
+      "position": {
+        "x": 6.4,
+        "y": 24.1
+      },
+      "target": {
+        "x": 7.0,
+        "y": 31.5
+      },
+      "positionImg": "summit/brimstone-summit-b-default-06-pos.png",
+      "aimImg": "summit/brimstone-summit-b-default-06-aim.png",
+      "movements": [
+        "stand"
+      ],
+      "extra": {
+        "confidence": "medium",
+        "difficulty": "easy",
+        "video": "brimstone-summit.mp4",
+        "positionSecond": 194,
+        "aimSecond": 206
+      }
+    },
+    {
+      "id": "brimstone-summit-b-default-07",
+      "title": "B site default plant – molly #7 (Medium)",
+      "map": "summit",
+      "agent": "Brimstone",
+      "ability": "Q",
+      "position": {
+        "x": 20.7,
+        "y": 49.7
+      },
+      "target": {
+        "x": 7.0,
+        "y": 31.5
+      },
+      "positionImg": "summit/brimstone-summit-b-default-07-pos.png",
+      "aimImg": "summit/brimstone-summit-b-default-07-aim.png",
+      "movements": [
+        "stand"
+      ],
+      "extra": {
+        "confidence": "medium",
+        "difficulty": "medium",
+        "video": "brimstone-summit.mp4",
+        "positionSecond": 220,
+        "aimSecond": 232
+      }
+    },
+    {
+      "id": "brimstone-summit-b-default-08",
+      "title": "B site default plant – molly #8 (Medium)",
+      "map": "summit",
+      "agent": "Brimstone",
+      "ability": "Q",
+      "position": {
+        "x": 25.0,
+        "y": 61.9
+      },
+      "target": {
+        "x": 7.0,
+        "y": 31.5
+      },
+      "positionImg": "summit/brimstone-summit-b-default-08-pos.png",
+      "aimImg": "summit/brimstone-summit-b-default-08-aim.png",
+      "movements": [
+        "stand"
+      ],
+      "extra": {
+        "confidence": "medium",
+        "difficulty": "medium",
+        "video": "brimstone-summit.mp4",
+        "positionSecond": 252,
+        "aimSecond": 264
+      }
+    },
+    {
+      "id": "brimstone-summit-b-default-09",
+      "title": "B site default plant – molly #9 (Medium)",
+      "map": "summit",
+      "agent": "Brimstone",
+      "ability": "Q",
+      "position": {
+        "x": 26.3,
+        "y": 60.5
+      },
+      "target": {
+        "x": 7.0,
+        "y": 31.5
+      },
+      "positionImg": "summit/brimstone-summit-b-default-09-pos.png",
+      "aimImg": "summit/brimstone-summit-b-default-09-aim.png",
+      "movements": [
+        "stand"
+      ],
+      "extra": {
+        "confidence": "medium",
+        "difficulty": "medium",
+        "video": "brimstone-summit.mp4",
+        "positionSecond": 284,
+        "aimSecond": 296
+      }
+    },
+    {
+      "id": "brimstone-summit-b-default-10",
+      "title": "B site default plant – molly #10 (Hard)",
+      "map": "summit",
+      "agent": "Brimstone",
+      "ability": "Q",
+      "position": {
+        "x": 32.3,
+        "y": 16.3
+      },
+      "target": {
+        "x": 7.0,
+        "y": 31.5
+      },
+      "positionImg": "summit/brimstone-summit-b-default-10-pos.png",
+      "aimImg": "summit/brimstone-summit-b-default-10-aim.png",
+      "movements": [
+        "stand"
+      ],
+      "extra": {
+        "confidence": "medium",
+        "difficulty": "hard",
+        "video": "brimstone-summit.mp4",
+        "positionSecond": 314,
+        "aimSecond": 324
+      }
+    },
+    {
+      "id": "brimstone-summit-a-default-11",
+      "title": "A site default plant – molly #11 (Easy)",
+      "map": "summit",
+      "agent": "Brimstone",
+      "ability": "Q",
+      "position": {
+        "x": 74.5,
+        "y": 60.2
+      },
+      "target": {
+        "x": 89.0,
+        "y": 47.0
+      },
+      "positionImg": "summit/brimstone-summit-a-default-11-pos.png",
+      "aimImg": "summit/brimstone-summit-a-default-11-aim.png",
+      "movements": [
+        "stand"
+      ],
+      "extra": {
+        "confidence": "medium",
+        "difficulty": "easy",
+        "video": "brimstone-summit.mp4",
+        "positionSecond": 346,
+        "aimSecond": 352
+      }
+    },
+    {
+      "id": "brimstone-summit-a-default-12",
+      "title": "A site default plant – molly #12 (Medium)",
+      "map": "summit",
+      "agent": "Brimstone",
+      "ability": "Q",
+      "position": {
+        "x": 84.8,
+        "y": 58.8
+      },
+      "target": {
+        "x": 89.0,
+        "y": 47.0
+      },
+      "positionImg": "summit/brimstone-summit-a-default-12-pos.png",
+      "aimImg": "summit/brimstone-summit-a-default-12-aim.png",
+      "movements": [
+        "stand"
+      ],
+      "extra": {
+        "confidence": "medium",
+        "difficulty": "medium",
+        "video": "brimstone-summit.mp4",
+        "positionSecond": 368,
+        "aimSecond": 376
+      }
+    },
+    {
+      "id": "brimstone-summit-a-default-13",
+      "title": "A site default plant – molly #13 (Easy)",
+      "map": "summit",
+      "agent": "Brimstone",
+      "ability": "Q",
+      "position": {
+        "x": 70.0,
+        "y": 79.0
+      },
+      "target": {
+        "x": 89.0,
+        "y": 47.0
+      },
+      "positionImg": "summit/brimstone-summit-a-default-13-pos.png",
+      "aimImg": "summit/brimstone-summit-a-default-13-aim.png",
+      "movements": [
+        "stand"
+      ],
+      "extra": {
+        "confidence": "low",
+        "difficulty": "easy",
+        "video": "brimstone-summit.mp4",
+        "positionSecond": 396,
+        "aimSecond": 404
+      }
+    },
+    {
+      "id": "brimstone-summit-a-default-14",
+      "title": "A site default plant – molly #14 (Easy)",
+      "map": "summit",
+      "agent": "Brimstone",
+      "ability": "Q",
+      "position": {
+        "x": 49.5,
+        "y": 67.0
+      },
+      "target": {
+        "x": 89.0,
+        "y": 47.0
+      },
+      "positionImg": "summit/brimstone-summit-a-default-14-pos.png",
+      "aimImg": "summit/brimstone-summit-a-default-14-aim.png",
+      "movements": [
+        "stand"
+      ],
+      "extra": {
+        "confidence": "low",
+        "difficulty": "easy",
+        "video": "brimstone-summit.mp4",
+        "positionSecond": 422,
+        "aimSecond": 430
+      }
+    },
+    {
+      "id": "brimstone-summit-a-default-15",
+      "title": "A site default plant – molly #15 (Medium)",
+      "map": "summit",
+      "agent": "Brimstone",
+      "ability": "Q",
+      "position": {
+        "x": 51.6,
+        "y": 50.2
+      },
+      "target": {
+        "x": 89.0,
+        "y": 47.0
+      },
+      "positionImg": "summit/brimstone-summit-a-default-15-pos.png",
+      "aimImg": "summit/brimstone-summit-a-default-15-aim.png",
+      "movements": [
+        "stand"
+      ],
+      "extra": {
+        "confidence": "medium",
+        "difficulty": "medium",
+        "video": "brimstone-summit.mp4",
+        "positionSecond": 448,
+        "aimSecond": 456
+      }
+    },
+    {
+      "id": "brimstone-summit-a-default-16",
+      "title": "A site default plant – molly #16 (Medium)",
+      "map": "summit",
+      "agent": "Brimstone",
+      "ability": "Q",
+      "position": {
+        "x": 79.0,
+        "y": 27.3
+      },
+      "target": {
+        "x": 89.0,
+        "y": 47.0
+      },
+      "positionImg": "summit/brimstone-summit-a-default-16-pos.png",
+      "aimImg": "summit/brimstone-summit-a-default-16-aim.png",
+      "movements": [
+        "stand"
+      ],
+      "extra": {
+        "confidence": "medium",
+        "difficulty": "medium",
+        "video": "brimstone-summit.mp4",
+        "positionSecond": 474,
+        "aimSecond": 480
+      }
+    },
+    {
+      "id": "brimstone-summit-a-default-17",
+      "title": "A site default plant – molly #17 (Medium)",
+      "map": "summit",
+      "agent": "Brimstone",
+      "ability": "Q",
+      "position": {
+        "x": 57.5,
+        "y": 15.0
+      },
+      "target": {
+        "x": 89.0,
+        "y": 47.0
+      },
+      "positionImg": "summit/brimstone-summit-a-default-17-pos.png",
+      "aimImg": "summit/brimstone-summit-a-default-17-aim.png",
+      "movements": [
+        "stand"
+      ],
+      "extra": {
+        "confidence": "low",
+        "difficulty": "medium",
+        "video": "brimstone-summit.mp4",
+        "positionSecond": 496,
+        "aimSecond": 504
+      }
+    },
+    {
+      "id": "brimstone-summit-a-default-18",
+      "title": "A site default plant – molly #18 (Easy)",
+      "map": "summit",
+      "agent": "Brimstone",
+      "ability": "Q",
+      "position": {
+        "x": 58.9,
+        "y": 72.5
+      },
+      "target": {
+        "x": 89.0,
+        "y": 47.0
+      },
+      "positionImg": "summit/brimstone-summit-a-default-18-pos.png",
+      "aimImg": "summit/brimstone-summit-a-default-18-aim.png",
+      "movements": [
+        "stand"
+      ],
+      "extra": {
+        "confidence": "medium",
+        "difficulty": "easy",
+        "video": "brimstone-summit.mp4",
+        "positionSecond": 522,
+        "aimSecond": 530
+      }
+    },
+    {
+      "id": "brimstone-summit-a-default-19",
+      "title": "A site default plant – molly #19 (Easy)",
+      "map": "summit",
+      "agent": "Brimstone",
+      "ability": "Q",
+      "position": {
+        "x": 48.5,
+        "y": 65.0
+      },
+      "target": {
+        "x": 89.0,
+        "y": 47.0
+      },
+      "positionImg": "summit/brimstone-summit-a-default-19-pos.png",
+      "aimImg": "summit/brimstone-summit-a-default-19-aim.png",
+      "movements": [
+        "stand"
+      ],
+      "extra": {
+        "confidence": "low",
+        "difficulty": "easy",
+        "video": "brimstone-summit.mp4",
+        "positionSecond": 546,
+        "aimSecond": 558
+      }
+    },
+    {
+      "id": "brimstone-summit-a-default-20",
+      "title": "A site default plant – molly #20 (Easy)",
+      "map": "summit",
+      "agent": "Brimstone",
+      "ability": "Q",
+      "position": {
+        "x": 90.8,
+        "y": 28.1
+      },
+      "target": {
+        "x": 89.0,
+        "y": 47.0
+      },
+      "positionImg": "summit/brimstone-summit-a-default-20-pos.png",
+      "aimImg": "summit/brimstone-summit-a-default-20-aim.png",
+      "movements": [
+        "stand"
+      ],
+      "extra": {
+        "confidence": "medium",
+        "difficulty": "easy",
+        "video": "brimstone-summit.mp4",
+        "positionSecond": 574,
+        "aimSecond": 582
+      }
+    },
+    {
+      "id": "brimstone-summit-a-default-21",
+      "title": "A site default plant – molly #21 (Easy)",
+      "map": "summit",
+      "agent": "Brimstone",
+      "ability": "Q",
+      "position": {
+        "x": 65.6,
+        "y": 32.3
+      },
+      "target": {
+        "x": 89.0,
+        "y": 47.0
+      },
+      "positionImg": "summit/brimstone-summit-a-default-21-pos.png",
+      "aimImg": "summit/brimstone-summit-a-default-21-aim.png",
+      "movements": [
+        "stand"
+      ],
+      "extra": {
+        "confidence": "medium",
+        "difficulty": "easy",
+        "video": "brimstone-summit.mp4",
+        "positionSecond": 598,
+        "aimSecond": 610
+      }
+    }
+  ]
+}

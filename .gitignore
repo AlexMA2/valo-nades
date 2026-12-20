@@ -46,3 +46,6 @@ Thumbs.db
 # Environment variables
 .env
 src/environments/environment.ts
+# Lineup tool work files (videos, extracted frames)
+/lineups/inbox/
+/lineups/work/

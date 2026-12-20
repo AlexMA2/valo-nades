@@ -1,5 +1,13 @@
 import { BreakpointObserver } from '@angular/cdk/layout';
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  effect,
+  inject,
+  signal,
+  untracked,
+} from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NzButtonModule } from 'ng-zorro-antd/button';
@@ -27,12 +35,14 @@ export class MapDetails {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly breakpointObserver = inject(BreakpointObserver);
+  private readonly facade = inject(NadesFacade);
 
   protected readonly isMobile = toSignal(this.breakpointObserver.observe([MOBILE_BREAKPOINT]), {
     initialValue: { matches: false, breakpoints: {} },
   });
 
   protected readonly drawerVisible = signal(false);
+  protected readonly sidebarCollapsed = signal(false);
 
   // Using toSignal to naturally listen to route param mapId changes
   private readonly mapParam = toSignal(this.route.paramMap, {
@@ -49,12 +59,39 @@ export class MapDetails {
     );
   });
 
+  constructor() {
+    // `?agent=Sova&ability=2` brings back the last lineups after a reload or from a bookmark.
+    const query = this.route.snapshot.queryParamMap;
+    this.facade.restoreSelection(query.get('agent'), query.get('ability'));
+
+    effect(() => {
+      const agent = this.facade.selectedAgent();
+      const ability = this.facade.selectedAbility();
+      untracked(() =>
+        this.router.navigate([], {
+          relativeTo: this.route,
+          queryParams: { agent, ability },
+          queryParamsHandling: 'merge',
+          replaceUrl: true,
+        }),
+      );
+    });
+
+    // On mobile the filters hide the map: close them as soon as there is something to show.
+    effect(() => {
+      if (this.facade.selectedAbility()) {
+        untracked(() => this.drawerVisible.set(false));
+      }
+    });
+  }
+
   protected onMapChange(mapId: MapEnum): void {
     // MapFilters emits on every filter change, so only navigate when the map really changed.
     // Map ids are already lowercase slugs.
     if (!mapId || mapId === this.selectedMap().id) return;
     this.drawerVisible.set(false);
-    this.router.navigate(['/', mapId]);
+    // Keep the agent and skill: the same agent is usually played on the next map too.
+    this.router.navigate(['/', mapId], { queryParamsHandling: 'preserve' });
   }
 
   protected onSubmitNade(): void {

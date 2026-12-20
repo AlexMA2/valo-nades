@@ -17,7 +17,7 @@ import { NzRadioModule } from 'ng-zorro-antd/radio';
 import { NzSelectModule } from 'ng-zorro-antd/select';
 import { NzSwitchModule } from 'ng-zorro-antd/switch';
 import { abilities } from '@constants/abilities';
-import { isLineupable } from '@constants/ability.helper';
+import { ABILITY_KEYS, isLineupable } from '@constants/ability.helper';
 import { MAP_LIST } from '@constants/maps';
 import { MapEnum, ValorantMap } from '@models/index';
 import { NadesFacade } from '../nades.facade';
@@ -53,7 +53,7 @@ export class MapFilters {
   protected readonly maps = MAP_LIST;
   protected readonly agents = this.agentOrder.agents;
   private readonly filtersModel = signal<MapFiltersDto>({
-    onlyFavorites: false,
+    onlyFavorites: this.nadesFacade.onlyFavorites(),
     map: null,
     // Restored from the facade: the mobile drawer recreates this component on every open.
     agent: this.nadesFacade.selectedAgent(),
@@ -67,14 +67,25 @@ export class MapFilters {
     const agentId = this.filtersForm.agent().value();
     return ([1, 2, 3, 4] as const).map((slot) => ({
       slot,
+      key: ABILITY_KEYS[slot - 1],
       ability: agentId ? abilities[agentId][slot - 1] : null,
       disabled: !!agentId && !isLineupable(agentId, slot),
     }));
   });
 
+  /** The ability picked in the skill row, shown by name since icons alone are hard to tell apart. */
+  protected readonly selectedSkillInfo = computed(() => {
+    const slot = this.filtersForm.skill().value();
+    return slot ? (this.skills()[slot - 1].ability ?? null) : null;
+  });
+
   constructor() {
     effect(() => {
       this.filtersForm.map().value.set(this.currentMap().id);
+    });
+
+    effect(() => {
+      this.nadesFacade.setOnlyFavorites(this.filtersForm.onlyFavorites().value());
     });
 
     effect(() => {

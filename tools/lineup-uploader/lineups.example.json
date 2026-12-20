@@ -1,0 +1,22 @@
+{
+  "imagesDir": "./captures",
+  "lineups": [
+    {
+      "id": "brimstone-ascent-a-site-default-postplant",
+      "title": "A site default plant – post-plant molly",
+      "map": "ascent",
+      "agent": "Brimstone",
+      "ability": "Q",
+      "position": { "x": 31.5, "y": 24.2 },
+      "target": { "x": 27.8, "y": 18.9 },
+      "positionImg": "ascent/a-default-pos.png",
+      "aimImg": "ascent/a-default-aim.png",
+      "movements": ["stand"],
+      "source": {
+        "url": "https://www.youtube.com/watch?v=VIDEO_ID&t=32s",
+        "videoTitle": "Original video title",
+        "channel": "Creator name"
+      }
+    }
+  ]
+}

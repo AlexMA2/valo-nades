@@ -6,7 +6,10 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "lineups:discover": "node tools/lineup-uploader/discover-youtube.mjs",
+    "lineups:upload": "node tools/lineup-uploader/upload.mjs",
+    "lineups:video": "node tools/lineup-uploader/video-frames.mjs"
   },
   "prettier": {
     "printWidth": 100,

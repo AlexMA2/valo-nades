@@ -1,28 +1,66 @@
 <div
-  class="flex-1 flex flex-col lg:flex-row gap-8 p-6 lg:p-10 w-full max-w-[1200px] mx-auto items-stretch min-h-0"
+  class="flex-1 flex flex-col lg:flex-row gap-8 p-6 lg:p-10 w-full max-w-[1800px] mx-auto items-stretch min-h-0"
 >
   <!-- Left Sidebar Controls (Desktop) -->
   @if (!isMobile().matches) {
-    <app-map-filters
-      class="w-full lg:w-[360px] flex flex-col shrink-0 z-10"
-      [currentMap]="selectedMap()"
-      (mapSelected)="onMapChange($event)"
-      (submitNade)="onSubmitNade()"
-    />
+    <!-- Hidden with CSS, not removed: the filters keep the facade in sync with the current map. -->
+    <div
+      id="filters-sidebar"
+      class="relative w-full lg:w-[360px] flex flex-col shrink-0 z-10"
+      [style.display]="sidebarCollapsed() ? 'none' : null"
+    >
+      <button
+        nz-button
+        nzType="default"
+        type="button"
+        class="absolute! top-4 right-0 z-10 flex items-center justify-center border-slate-200"
+        aria-label="Collapse sidebar"
+        aria-controls="filters-sidebar"
+        aria-expanded="true"
+        title="Collapse sidebar"
+        (click)="sidebarCollapsed.set(true)"
+      >
+        <nz-icon nzType="menu-fold" nzTheme="outline" />
+      </button>
+      <app-map-filters
+        class="flex flex-col"
+        [currentMap]="selectedMap()"
+        (mapSelected)="onMapChange($event)"
+        (submitNade)="onSubmitNade()"
+      />
+    </div>
   }
 
   <!-- Right Content: Interactive Map Area -->
   <div class="flex-1 w-full flex flex-col min-w-0">
-    @if (isMobile().matches) {
+    @if (isMobile().matches || sidebarCollapsed()) {
       <div class="flex items-center gap-4 mb-6">
-        <button
-          nz-button
-          nzType="default"
-          class="flex items-center justify-center border-slate-200"
-          (click)="drawerVisible.set(true)"
-        >
-          <nz-icon nzType="menu" nzTheme="outline" />
-        </button>
+        @if (isMobile().matches) {
+          <button
+            nz-button
+            nzType="default"
+            type="button"
+            class="flex items-center justify-center border-slate-200"
+            aria-label="Open map filters"
+            (click)="drawerVisible.set(true)"
+          >
+            <nz-icon nzType="menu" nzTheme="outline" />
+          </button>
+        } @else {
+          <button
+            nz-button
+            nzType="default"
+            type="button"
+            class="flex items-center justify-center border-slate-200"
+            aria-label="Expand sidebar"
+            aria-controls="filters-sidebar"
+            aria-expanded="false"
+            title="Expand sidebar"
+            (click)="sidebarCollapsed.set(false)"
+          >
+            <nz-icon nzType="menu-unfold" nzTheme="outline" />
+          </button>
+        }
         <h1 class="font-bold capitalize text-2xl/7 text-slate-100">
           {{ selectedMap().name }}
         </h1>

@@ -1,6 +1,10 @@
+@let group = facade.selectedGroup();
+@let selected = facade.selectedNade();
+@let abilityInfo = facade.selectedAbilityInfo();
+
 <!-- Right Content: Interactive Map Image -->
 <div
-  class="w-full bg-[#18122B] text-white rounded-[32px] p-4 md:p-8 relative min-h-[600px] shadow-lg flex flex-col justify-center items-center border border-slate-800/10 h-full overflow-hidden"
+  class="w-full bg-[#18122B] text-white rounded-[32px] p-4 md:p-6 relative min-h-[600px] shadow-lg flex flex-col justify-center items-center border border-slate-800/10 h-full overflow-clip"
 >
   <!-- Loading state -->
   @if (facade.loading()) {
@@ -16,113 +20,246 @@
     </div>
   }
 
-  <!-- Center Interactive Map Area -->
-  <div class="relative w-full aspect-square max-w-[600px] z-0 mx-auto">
+  <!-- Context bar: what is shown and how to go back -->
+  @if (abilityInfo) {
+    <div
+      class="w-full max-w-[600px] min-h-10 flex flex-wrap items-center justify-between gap-3 mb-4"
+    >
+      @if (group) {
+        <button
+          nz-button
+          nzType="default"
+          type="button"
+          class="flex! items-center gap-2"
+          (click)="facade.clearTarget()"
+        >
+          <nz-icon nzType="arrow-left" nzTheme="outline" />
+          <span>All spots</span>
+        </button>
+      } @else if (facade.groupedTargets().length) {
+        <p
+          role="status"
+          class="m-0 text-sm font-bold uppercase tracking-widest text-brand-light/60"
+        >
+          {{ facade.groupedTargets().length }}
+          {{ facade.groupedTargets().length === 1 ? 'spot' : 'spots' }} · pick a red marker
+        </p>
+      }
+
+      <div class="flex items-center gap-2 ml-auto">
+        <img [src]="abilityInfo.icon" alt="" class="w-6 h-6 object-contain" />
+        <span class="text-sm font-bold uppercase tracking-widest">
+          {{ facade.selectedAgent() }} · {{ abilityInfo.name }}
+        </span>
+      </div>
+    </div>
+  }
+
+  <!-- Center Interactive Map Area (shrinks while a lineup is open so its details fit on screen) -->
+  <div
+    class="relative w-full aspect-square max-w-[600px] z-0 mx-auto"
+    [style.max-width]="selected ? 'min(600px, max(280px, calc(100dvh - 640px)))' : null"
+  >
     <img
       [src]="currentMap().map"
       [alt]="currentMap().name + ' Map View'"
       class="w-full h-full object-cover filter opacity-80 z-0"
     />
 
-    <!-- Nades Markers -->
-    <!-- 1. Target Groups (Landing Zones) -->
-    @if (facade.selectedTargetGroup() === null) {
-      @for (group of facade.groupedTargets(); track $index) {
-        <div
-          class="absolute -translate-x-1/2 -translate-y-1/2 w-5 h-5 bg-red-600 rounded-full border-2 border-white shadow-[0_0_15px_rgba(220,38,38,0.5)] cursor-pointer hover:scale-110 transition-all flex items-center justify-center group/target"
-          [style.left.%]="group[0].target.x"
-          [style.top.%]="group[0].target.y"
-          (click)="facade.toggleTargetGroup(group)"
-          [title]="group.length + ' lineups land here'"
+    @if (group && selected) {
+      <!-- Throw paths: from where you stand to where it lands -->
+      <svg
+        class="absolute inset-0 w-full h-full pointer-events-none"
+        viewBox="0 0 100 100"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        @for (nade of group; track nade.id) {
+          <svg:line
+            [attr.x1]="nade.position.x"
+            [attr.y1]="nade.position.y"
+            [attr.x2]="nade.target.x"
+            [attr.y2]="nade.target.y"
+            [attr.stroke]="nade === selected ? '#a6f9d6' : '#ece8e1'"
+            [attr.stroke-opacity]="nade === selected ? 1 : 0.35"
+            stroke-width="2"
+            stroke-dasharray="6 4"
+            vector-effect="non-scaling-stroke"
+          />
+        }
+      </svg>
+
+      <!-- Selected landing zone (click again to see every spot) -->
+      <button
+        type="button"
+        class="absolute -translate-x-1/2 -translate-y-1/2 w-5 h-5 bg-red-600 rounded-full border-2 border-white shadow-[0_0_15px_rgba(220,38,38,0.5)] cursor-pointer hover:scale-110 transition-all flex items-center justify-center"
+        [style.left.%]="group[0].target.x"
+        [style.top.%]="group[0].target.y"
+        aria-label="Landing spot selected. Show all spots"
+        nz-tooltip
+        nzTooltipTitle="Lands here · click to see all spots"
+        (click)="facade.clearTarget()"
+      >
+        <span class="text-[10px] font-bold text-white">{{ group.length }}</span>
+      </button>
+
+      <!-- Starting Positions for Selected Group -->
+      @for (nade of group; track nade.id; let i = $index) {
+        <button
+          type="button"
+          class="absolute -translate-x-1/2 -translate-y-1/2 p-1 cursor-pointer transition-all hover:scale-110"
+          [class.scale-125]="nade === selected"
+          [class.opacity-50]="nade !== selected"
+          [style.left.%]="nade.position.x"
+          [style.top.%]="nade.position.y"
+          [attr.aria-label]="'Lineup ' + (i + 1) + ' of ' + group.length"
+          [attr.aria-pressed]="nade === selected"
           nz-tooltip
-          [nzTooltipTitle]="group.length + ' lineups land here'"
+          [nzTooltipTitle]="'Lineup ' + (i + 1)"
+          (click)="facade.selectNade(nade)"
         >
-          <span class="text-[10px] font-bold text-white">{{ group.length }}</span>
-        </div>
+          <app-crosshair color="#a6f9d6" />
+          @if (group.length > 1) {
+            <span
+              class="absolute -top-2 -right-2 min-w-4 h-4 px-0.5 flex items-center justify-center bg-brand-dark border border-val-green text-[10px] font-bold leading-none"
+            >
+              {{ i + 1 }}
+            </span>
+          }
+        </button>
+      }
+    } @else {
+      <!-- Target Groups (Landing Zones) -->
+      @for (targetGroup of facade.groupedTargets(); track $index) {
+        <button
+          type="button"
+          class="absolute -translate-x-1/2 -translate-y-1/2 w-5 h-5 bg-red-600 rounded-full border-2 border-white shadow-[0_0_15px_rgba(220,38,38,0.5)] cursor-pointer hover:scale-110 transition-all flex items-center justify-center"
+          [style.left.%]="targetGroup[0].target.x"
+          [style.top.%]="targetGroup[0].target.y"
+          [attr.aria-label]="targetGroup.length + ' lineups land here'"
+          nz-tooltip
+          [nzTooltipTitle]="targetGroup.length + ' lineups land here'"
+          (click)="facade.toggleTargetGroup(targetGroup)"
+        >
+          <span class="text-[10px] font-bold text-white">{{ targetGroup.length }}</span>
+        </button>
       }
     }
 
-    <!-- 2. Starting Positions for Selected Group -->
-    @for (nade of facade.positionsForSelectedTarget(); track nade.id) {
-      <div
-        class="absolute -translate-x-1/2 -translate-y-1/2"
-        [style.left.%]="nade.position.x"
-        [style.top.%]="nade.position.y"
-        nz-popover
-        [nzPopoverContent]="popoverContent"
-        nzPopoverPlacement="right"
-        nzPopoverTrigger="hover"
-      >
-        <app-crosshair color="#a6f9d6" />
-        <ng-template #popoverContent>
-          <div class="w-64 flex flex-col gap-3">
-            <div class="grid grid-cols-2 gap-2">
-              <div class="flex flex-col gap-1 text-[10px] uppercase font-bold text-slate-500">
-                <span>Position</span>
-                <img
-                  nz-image
-                  [nzSrc]="nade.metadata.positionImg"
-                  alt="Position"
-                  class="w-full h-20 object-cover rounded-lg border border-slate-200"
-                />
-              </div>
-              <div class="flex flex-col gap-1 text-[10px] uppercase font-bold text-slate-500">
-                <span>Lineup</span>
-                <img
-                  nz-image
-                  [nzSrc]="nade.metadata.aimImg"
-                  alt="Lineup"
-                  class="w-full h-20 object-cover rounded-lg border border-slate-200"
-                />
-              </div>
-            </div>
-
-            <div class="flex flex-wrap gap-1">
-              @for (move of nade.metadata.movements; track move) {
-                <nz-tag nzColor="blue">{{ move | titlecase }}</nz-tag>
-              }
-            </div>
-
-            <button
-              nz-button
-              type="button"
-              nzBlock
-              nzType="primary"
-              nzSize="small"
-              class="text-[11px] font-semibold mt-1"
-            >
-              Mark as Favorite
-            </button>
-          </div>
-        </ng-template>
-      </div>
-    }
-
     <!-- Empty State -->
-    @if (
-      !facade.loading() &&
-      facade.selectedAgent() &&
-      facade.selectedAbility() &&
-      facade.allNades().length === 0
-    ) {
+    @if (!facade.loading() && abilityInfo && facade.visibleNades().length === 0) {
       <div
         class="absolute inset-0 flex items-center justify-center bg-black/10 pointer-events-none"
       >
         <span
           class="bg-black/60 px-4 py-2 rounded-full text-white text-sm font-medium backdrop-blur-sm"
-          >No nades found for this agent/skill</span
         >
+          @if (facade.onlyFavorites() && facade.allNades().length) {
+            No favorite lineups for this skill yet
+          } @else {
+            No nades found for this agent/skill
+          }
+        </span>
       </div>
-    } @else if (!facade.selectedAgent() || !facade.selectedAbility()) {
+    } @else if (!abilityInfo) {
       <div
         class="absolute inset-0 flex items-center justify-center bg-black/10 pointer-events-none"
       >
         <span
           class="bg-blue-600/60 px-6 py-3 rounded-full text-white text-md font-bold backdrop-blur-md border border-white/20"
         >
-          Please select an agent and skill to see lineups
+          @if (facade.selectedAgent(); as agent) {
+            Now pick one of {{ agent }}'s skills
+          } @else {
+            Select an agent and skill to see lineups
+          }
         </span>
       </div>
     }
   </div>
+
+  <!-- Lineup details: always visible once a spot is picked, no hover needed -->
+  @if (group && selected) {
+    @let isFavorite = facade.favoriteIds().has(selected.id);
+    <section class="w-full mt-4 flex flex-col gap-3" aria-label="Lineup details" aria-live="polite">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h2 class="m-0 text-lg font-bold">
+          Lineup {{ facade.selectedNadeIndex() + 1 }} / {{ group.length }}
+        </h2>
+        <div class="flex items-center gap-2">
+          @if (group.length > 1) {
+            <button
+              nz-button
+              nzType="default"
+              type="button"
+              aria-label="Previous lineup"
+              (click)="facade.stepNade(-1)"
+            >
+              <nz-icon nzType="left" nzTheme="outline" />
+            </button>
+            <button
+              nz-button
+              nzType="default"
+              type="button"
+              aria-label="Next lineup"
+              (click)="facade.stepNade(1)"
+            >
+              <nz-icon nzType="right" nzTheme="outline" />
+            </button>
+          }
+          <button
+            nz-button
+            nzType="default"
+            type="button"
+            class="flex! items-center gap-2"
+            [attr.aria-pressed]="isFavorite"
+            (click)="facade.toggleFavorite(selected)"
+          >
+            <nz-icon nzType="star" [nzTheme]="isFavorite ? 'fill' : 'outline'" />
+            <span>{{ isFavorite ? 'Favorite' : 'Add to favorites' }}</span>
+          </button>
+        </div>
+      </div>
+
+      <ol class="m-0 p-0 list-none grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <li class="flex flex-col gap-2">
+          <span class="text-xs font-bold uppercase tracking-widest text-brand-light/60">
+            1 · Stand here
+          </span>
+          <img
+            nz-image
+            [nzSrc]="selected.metadata.positionImg"
+            alt="Where to stand"
+            class="w-full aspect-video object-cover border border-[#3e4952] cursor-zoom-in"
+          />
+        </li>
+        <li class="flex flex-col gap-2">
+          <span class="text-xs font-bold uppercase tracking-widest text-brand-light/60">
+            2 · Aim here
+          </span>
+          <img
+            nz-image
+            [nzSrc]="selected.metadata.aimImg"
+            alt="Where to aim"
+            class="w-full aspect-video object-cover border border-[#3e4952] cursor-zoom-in"
+          />
+        </li>
+      </ol>
+
+      @if (selected.metadata.movements.length) {
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-bold uppercase tracking-widest text-brand-light/60">
+            3 · Throw
+          </span>
+          @for (move of selected.metadata.movements; track move) {
+            <nz-tag nzColor="blue">{{ move | titlecase }}</nz-tag>
+          }
+        </div>
+      }
+
+      <p class="hidden lg:block m-0 text-xs text-brand-light/50">
+        Esc: all spots · ← →: switch lineup · Click an image to enlarge
+      </p>
+    </section>
+  }
 </div>

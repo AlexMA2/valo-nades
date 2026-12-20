@@ -5,12 +5,16 @@ import { provideNzIcons } from 'ng-zorro-antd/icon';
 import {
   FilterOutline,
   MenuOutline,
+  MenuFoldOutline,
+  MenuUnfoldOutline,
   StarFill,
   StarOutline,
   EnvironmentOutline,
   AimOutline,
   CameraOutline,
   ArrowLeftOutline,
+  LeftOutline,
+  RightOutline,
 } from '@ant-design/icons-angular/icons';
 
 import { routes } from './app.routes';
@@ -24,12 +28,16 @@ export const appConfig: ApplicationConfig = {
     provideNzIcons([
       FilterOutline,
       MenuOutline,
+      MenuFoldOutline,
+      MenuUnfoldOutline,
       StarFill,
       StarOutline,
       EnvironmentOutline,
       AimOutline,
       CameraOutline,
       ArrowLeftOutline,
+      LeftOutline,
+      RightOutline,
     ]),
     provideNadeProvider(),
   ],
