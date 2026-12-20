@@ -1,0 +1,649 @@
+{
+  "imagesDir": "./captures",
+  "lineups": [
+    {
+      "id": "brimstone-abyss-b-default-01",
+      "title": "B site default plant – molly #1 (Easy)",
+      "map": "abyss",
+      "agent": "Brimstone",
+      "ability": "Q",
+      "position": {
+        "x": 63.8,
+        "y": 69.2
+      },
+      "target": {
+        "x": 39.5,
+        "y": 89.5
+      },
+      "positionImg": "abyss/brimstone-abyss-b-default-01-pos.png",
+      "aimImg": "abyss/brimstone-abyss-b-default-01-aim.png",
+      "movements": [
+        "stand"
+      ],
+      "extra": {
+        "confidence": "high",
+        "difficulty": "easy",
+        "flightSeconds": 8,
+        "video": "brimstone-abyss.mp4",
+        "positionSecond": 3,
+        "aimSecond": 11
+      }
+    },
+    {
+      "id": "brimstone-abyss-b-default-02",
+      "title": "B site default plant – molly #2 (Easy)",
+      "map": "abyss",
+      "agent": "Brimstone",
+      "ability": "Q",
+      "position": {
+        "x": 64.5,
+        "y": 68.8
+      },
+      "target": {
+        "x": 39.5,
+        "y": 89.5
+      },
+      "positionImg": "abyss/brimstone-abyss-b-default-02-pos.png",
+      "aimImg": "abyss/brimstone-abyss-b-default-02-aim.png",
+      "movements": [
+        "stand"
+      ],
+      "extra": {
+        "confidence": "high",
+        "difficulty": "easy",
+        "flightSeconds": 7,
+        "video": "brimstone-abyss.mp4",
+        "positionSecond": 31,
+        "aimSecond": 36
+      }
+    },
+    {
+      "id": "brimstone-abyss-b-default-03",
+      "title": "B site default plant – molly #3 (Easy)",
+      "map": "abyss",
+      "agent": "Brimstone",
+      "ability": "Q",
+      "position": {
+        "x": 63.0,
+        "y": 70.6
+      },
+      "target": {
+        "x": 39.5,
+        "y": 89.5
+      },
+      "positionImg": "abyss/brimstone-abyss-b-default-03-pos.png",
+      "aimImg": "abyss/brimstone-abyss-b-default-03-aim.png",
+      "movements": [
+        "stand"
+      ],
+      "extra": {
+        "confidence": "high",
+        "difficulty": "easy",
+        "flightSeconds": 6,
+        "video": "brimstone-abyss.mp4",
+        "positionSecond": 55,
+        "aimSecond": 63
+      }
+    },
+    {
+      "id": "brimstone-abyss-b-default-04",
+      "title": "B site default plant – molly #4 (Easy)",
+      "map": "abyss",
+      "agent": "Brimstone",
+      "ability": "Q",
+      "position": {
+        "x": 80.1,
+        "y": 74.8
+      },
+      "target": {
+        "x": 39.5,
+        "y": 89.5
+      },
+      "positionImg": "abyss/brimstone-abyss-b-default-04-pos.png",
+      "aimImg": "abyss/brimstone-abyss-b-default-04-aim.png",
+      "movements": [
+        "stand"
+      ],
+      "extra": {
+        "confidence": "high",
+        "difficulty": "easy",
+        "flightSeconds": 7,
+        "video": "brimstone-abyss.mp4",
+        "positionSecond": 81,
+        "aimSecond": 90
+      }
+    },
+    {
+      "id": "brimstone-abyss-b-default-05",
+      "title": "B site default plant – molly #5 (Easy)",
+      "map": "abyss",
+      "agent": "Brimstone",
+      "ability": "Q",
+      "position": {
+        "x": 87.3,
+        "y": 83.3
+      },
+      "target": {
+        "x": 39.5,
+        "y": 89.5
+      },
+      "positionImg": "abyss/brimstone-abyss-b-default-05-pos.png",
+      "aimImg": "abyss/brimstone-abyss-b-default-05-aim.png",
+      "movements": [
+        "stand"
+      ],
+      "extra": {
+        "confidence": "high",
+        "difficulty": "easy",
+        "flightSeconds": 7,
+        "video": "brimstone-abyss.mp4",
+        "positionSecond": 109,
+        "aimSecond": 117
+      }
+    },
+    {
+      "id": "brimstone-abyss-b-default-06",
+      "title": "B site default plant – molly #6 (Easy)",
+      "map": "abyss",
+      "agent": "Brimstone",
+      "ability": "Q",
+      "position": {
+        "x": 43.7,
+        "y": 71.4
+      },
+      "target": {
+        "x": 39.5,
+        "y": 89.5
+      },
+      "positionImg": "abyss/brimstone-abyss-b-default-06-pos.png",
+      "aimImg": "abyss/brimstone-abyss-b-default-06-aim.png",
+      "movements": [
+        "stand"
+      ],
+      "extra": {
+        "confidence": "medium",
+        "difficulty": "easy",
+        "flightSeconds": 3,
+        "video": "brimstone-abyss.mp4",
+        "positionSecond": 136,
+        "aimSecond": 145
+      }
+    },
+    {
+      "id": "brimstone-abyss-b-default-07",
+      "title": "B site default plant – molly #7 (Medium) – jump throw",
+      "map": "abyss",
+      "agent": "Brimstone",
+      "ability": "Q",
+      "position": {
+        "x": 16.5,
+        "y": 62.5
+      },
+      "target": {
+        "x": 39.5,
+        "y": 89.5
+      },
+      "positionImg": "abyss/brimstone-abyss-b-default-07-pos.png",
+      "aimImg": "abyss/brimstone-abyss-b-default-07-aim.png",
+      "movements": [
+        "jump"
+      ],
+      "extra": {
+        "confidence": "medium",
+        "difficulty": "medium",
+        "flightSeconds": 9,
+        "video": "brimstone-abyss.mp4",
+        "positionSecond": 160,
+        "aimSecond": 168
+      }
+    },
+    {
+      "id": "brimstone-abyss-b-default-08",
+      "title": "B site default plant – molly #8 (Medium)",
+      "map": "abyss",
+      "agent": "Brimstone",
+      "ability": "Q",
+      "position": {
+        "x": 11.8,
+        "y": 67.4
+      },
+      "target": {
+        "x": 39.5,
+        "y": 89.5
+      },
+      "positionImg": "abyss/brimstone-abyss-b-default-08-pos.png",
+      "aimImg": "abyss/brimstone-abyss-b-default-08-aim.png",
+      "movements": [
+        "stand"
+      ],
+      "extra": {
+        "confidence": "high",
+        "difficulty": "medium",
+        "flightSeconds": 7,
+        "video": "brimstone-abyss.mp4",
+        "positionSecond": 188,
+        "aimSecond": 201
+      }
+    },
+    {
+      "id": "brimstone-abyss-b-wall-09",
+      "title": "B site wall – molly #9 (Easy)",
+      "map": "abyss",
+      "agent": "Brimstone",
+      "ability": "Q",
+      "position": {
+        "x": 64.1,
+        "y": 68.8
+      },
+      "target": {
+        "x": 36.5,
+        "y": 91.0
+      },
+      "positionImg": "abyss/brimstone-abyss-b-wall-09-pos.png",
+      "aimImg": "abyss/brimstone-abyss-b-wall-09-aim.png",
+      "movements": [
+        "stand"
+      ],
+      "extra": {
+        "confidence": "low",
+        "difficulty": "easy",
+        "flightSeconds": 7,
+        "video": "brimstone-abyss.mp4",
+        "positionSecond": 219,
+        "aimSecond": 230
+      }
+    },
+    {
+      "id": "brimstone-abyss-b-wall-10",
+      "title": "B site wall – molly #10 (Easy)",
+      "map": "abyss",
+      "agent": "Brimstone",
+      "ability": "Q",
+      "position": {
+        "x": 80.5,
+        "y": 74.7
+      },
+      "target": {
+        "x": 36.5,
+        "y": 91.0
+      },
+      "positionImg": "abyss/brimstone-abyss-b-wall-10-pos.png",
+      "aimImg": "abyss/brimstone-abyss-b-wall-10-aim.png",
+      "movements": [
+        "stand"
+      ],
+      "extra": {
+        "confidence": "low",
+        "difficulty": "easy",
+        "flightSeconds": 7,
+        "video": "brimstone-abyss.mp4",
+        "positionSecond": 249,
+        "aimSecond": 260
+      }
+    },
+    {
+      "id": "brimstone-abyss-b-back-11",
+      "title": "B site back plant – molly #11 (Medium)",
+      "map": "abyss",
+      "agent": "Brimstone",
+      "ability": "Q",
+      "position": {
+        "x": 69.3,
+        "y": 71.2
+      },
+      "target": {
+        "x": 41.5,
+        "y": 96.5
+      },
+      "positionImg": "abyss/brimstone-abyss-b-back-11-pos.png",
+      "aimImg": "abyss/brimstone-abyss-b-back-11-aim.png",
+      "movements": [
+        "stand"
+      ],
+      "extra": {
+        "confidence": "low",
+        "difficulty": "medium",
+        "flightSeconds": 7,
+        "video": "brimstone-abyss.mp4",
+        "positionSecond": 278,
+        "aimSecond": 289
+      }
+    },
+    {
+      "id": "brimstone-abyss-b-back-12",
+      "title": "B site back plant – molly #12 (Medium)",
+      "map": "abyss",
+      "agent": "Brimstone",
+      "ability": "Q",
+      "position": {
+        "x": 62.4,
+        "y": 69.1
+      },
+      "target": {
+        "x": 43.5,
+        "y": 97.0
+      },
+      "positionImg": "abyss/brimstone-abyss-b-back-12-pos.png",
+      "aimImg": "abyss/brimstone-abyss-b-back-12-aim.png",
+      "movements": [
+        "stand"
+      ],
+      "extra": {
+        "confidence": "low",
+        "difficulty": "medium",
+        "flightSeconds": 7,
+        "video": "brimstone-abyss.mp4",
+        "positionSecond": 307,
+        "aimSecond": 318
+      }
+    },
+    {
+      "id": "brimstone-abyss-b-back-13",
+      "title": "B site back plant – molly #13 (Easy)",
+      "map": "abyss",
+      "agent": "Brimstone",
+      "ability": "Q",
+      "position": {
+        "x": 45.5,
+        "y": 68.0
+      },
+      "target": {
+        "x": 45.5,
+        "y": 96.5
+      },
+      "positionImg": "abyss/brimstone-abyss-b-back-13-pos.png",
+      "aimImg": "abyss/brimstone-abyss-b-back-13-aim.png",
+      "movements": [
+        "stand"
+      ],
+      "extra": {
+        "confidence": "low",
+        "difficulty": "easy",
+        "flightSeconds": 4,
+        "video": "brimstone-abyss.mp4",
+        "positionSecond": 337,
+        "aimSecond": 346
+      }
+    },
+    {
+      "id": "brimstone-abyss-b-back-14",
+      "title": "B site back plant – molly #14 (Medium)",
+      "map": "abyss",
+      "agent": "Brimstone",
+      "ability": "Q",
+      "position": {
+        "x": 11.6,
+        "y": 67.2
+      },
+      "target": {
+        "x": 45.5,
+        "y": 96.5
+      },
+      "positionImg": "abyss/brimstone-abyss-b-back-14-pos.png",
+      "aimImg": "abyss/brimstone-abyss-b-back-14-aim.png",
+      "movements": [
+        "stand"
+      ],
+      "extra": {
+        "confidence": "low",
+        "difficulty": "medium",
+        "flightSeconds": 6,
+        "video": "brimstone-abyss.mp4",
+        "positionSecond": 361,
+        "aimSecond": 373
+      }
+    },
+    {
+      "id": "brimstone-abyss-a-default-15",
+      "title": "A site default plant – molly #15 (Easy)",
+      "map": "abyss",
+      "agent": "Brimstone",
+      "ability": "Q",
+      "position": {
+        "x": 66.0,
+        "y": 21.0
+      },
+      "target": {
+        "x": 46.8,
+        "y": 12.8
+      },
+      "positionImg": "abyss/brimstone-abyss-a-default-15-pos.png",
+      "aimImg": "abyss/brimstone-abyss-a-default-15-aim.png",
+      "movements": [
+        "stand"
+      ],
+      "extra": {
+        "confidence": "medium",
+        "difficulty": "easy",
+        "flightSeconds": 4,
+        "video": "brimstone-abyss.mp4",
+        "positionSecond": 390,
+        "aimSecond": 399
+      }
+    },
+    {
+      "id": "brimstone-abyss-a-default-16",
+      "title": "A site default plant – molly #16 (Easy)",
+      "map": "abyss",
+      "agent": "Brimstone",
+      "ability": "Q",
+      "position": {
+        "x": 82.0,
+        "y": 22.0
+      },
+      "target": {
+        "x": 46.8,
+        "y": 12.8
+      },
+      "positionImg": "abyss/brimstone-abyss-a-default-16-pos.png",
+      "aimImg": "abyss/brimstone-abyss-a-default-16-aim.png",
+      "movements": [
+        "stand"
+      ],
+      "extra": {
+        "confidence": "medium",
+        "difficulty": "easy",
+        "flightSeconds": 6,
+        "video": "brimstone-abyss.mp4",
+        "positionSecond": 414,
+        "aimSecond": 424
+      }
+    },
+    {
+      "id": "brimstone-abyss-a-default-17",
+      "title": "A site default plant – molly #17 (Easy)",
+      "map": "abyss",
+      "agent": "Brimstone",
+      "ability": "Q",
+      "position": {
+        "x": 88.0,
+        "y": 17.5
+      },
+      "target": {
+        "x": 46.8,
+        "y": 12.8
+      },
+      "positionImg": "abyss/brimstone-abyss-a-default-17-pos.png",
+      "aimImg": "abyss/brimstone-abyss-a-default-17-aim.png",
+      "movements": [
+        "stand"
+      ],
+      "extra": {
+        "confidence": "medium",
+        "difficulty": "easy",
+        "flightSeconds": 7,
+        "video": "brimstone-abyss.mp4",
+        "positionSecond": 441,
+        "aimSecond": 451
+      }
+    },
+    {
+      "id": "brimstone-abyss-a-default-18",
+      "title": "A site default plant – molly #18 (Easy)",
+      "map": "abyss",
+      "agent": "Brimstone",
+      "ability": "Q",
+      "position": {
+        "x": 87.0,
+        "y": 30.2
+      },
+      "target": {
+        "x": 46.8,
+        "y": 12.8
+      },
+      "positionImg": "abyss/brimstone-abyss-a-default-18-pos.png",
+      "aimImg": "abyss/brimstone-abyss-a-default-18-aim.png",
+      "movements": [
+        "stand"
+      ],
+      "extra": {
+        "confidence": "medium",
+        "difficulty": "easy",
+        "flightSeconds": 8,
+        "video": "brimstone-abyss.mp4",
+        "positionSecond": 470,
+        "aimSecond": 478
+      }
+    },
+    {
+      "id": "brimstone-abyss-a-default-19",
+      "title": "A site default plant – molly #19 (Easy)",
+      "map": "abyss",
+      "agent": "Brimstone",
+      "ability": "Q",
+      "position": {
+        "x": 44.6,
+        "y": 28.4
+      },
+      "target": {
+        "x": 46.8,
+        "y": 12.8
+      },
+      "positionImg": "abyss/brimstone-abyss-a-default-19-pos.png",
+      "aimImg": "abyss/brimstone-abyss-a-default-19-aim.png",
+      "movements": [
+        "stand"
+      ],
+      "extra": {
+        "confidence": "medium",
+        "difficulty": "easy",
+        "flightSeconds": 3,
+        "video": "brimstone-abyss.mp4",
+        "positionSecond": 497,
+        "aimSecond": 504
+      }
+    },
+    {
+      "id": "brimstone-abyss-a-box-20",
+      "title": "A site box top – molly #20 (Easy)",
+      "map": "abyss",
+      "agent": "Brimstone",
+      "ability": "Q",
+      "position": {
+        "x": 13.1,
+        "y": 26.2
+      },
+      "target": {
+        "x": 44.5,
+        "y": 12.0
+      },
+      "positionImg": "abyss/brimstone-abyss-a-box-20-pos.png",
+      "aimImg": "abyss/brimstone-abyss-a-box-20-aim.png",
+      "movements": [
+        "stand"
+      ],
+      "extra": {
+        "confidence": "low",
+        "difficulty": "easy",
+        "flightSeconds": 8,
+        "video": "brimstone-abyss.mp4",
+        "positionSecond": 519,
+        "aimSecond": 530
+      }
+    },
+    {
+      "id": "brimstone-abyss-a-ledge-21",
+      "title": "A site ledge – molly #21 (Easy)",
+      "map": "abyss",
+      "agent": "Brimstone",
+      "ability": "Q",
+      "position": {
+        "x": 87.2,
+        "y": 17.3
+      },
+      "target": {
+        "x": 46.5,
+        "y": 3.5
+      },
+      "positionImg": "abyss/brimstone-abyss-a-ledge-21-pos.png",
+      "aimImg": "abyss/brimstone-abyss-a-ledge-21-aim.png",
+      "movements": [
+        "stand"
+      ],
+      "extra": {
+        "confidence": "low",
+        "difficulty": "easy",
+        "flightSeconds": 7,
+        "video": "brimstone-abyss.mp4",
+        "positionSecond": 550,
+        "aimSecond": 560
+      }
+    },
+    {
+      "id": "brimstone-abyss-a-ledge-22",
+      "title": "A site ledge – molly #22 (Easy)",
+      "map": "abyss",
+      "agent": "Brimstone",
+      "ability": "Q",
+      "position": {
+        "x": 12.9,
+        "y": 25.7
+      },
+      "target": {
+        "x": 46.5,
+        "y": 3.5
+      },
+      "positionImg": "abyss/brimstone-abyss-a-ledge-22-pos.png",
+      "aimImg": "abyss/brimstone-abyss-a-ledge-22-aim.png",
+      "movements": [
+        "stand"
+      ],
+      "extra": {
+        "confidence": "low",
+        "difficulty": "easy",
+        "flightSeconds": 8,
+        "video": "brimstone-abyss.mp4",
+        "positionSecond": 579,
+        "aimSecond": 587
+      }
+    },
+    {
+      "id": "brimstone-abyss-a-wall-23",
+      "title": "A site wall – molly #23 (Easy)",
+      "map": "abyss",
+      "agent": "Brimstone",
+      "ability": "Q",
+      "position": {
+        "x": 12.8,
+        "y": 25.6
+      },
+      "target": {
+        "x": 39.5,
+        "y": 6.0
+      },
+      "positionImg": "abyss/brimstone-abyss-a-wall-23-pos.png",
+      "aimImg": "abyss/brimstone-abyss-a-wall-23-aim.png",
+      "movements": [
+        "stand"
+      ],
+      "extra": {
+        "confidence": "low",
+        "difficulty": "easy",
+        "flightSeconds": 8,
+        "video": "brimstone-abyss.mp4",
+        "positionSecond": 606,
+        "aimSecond": 615
+      }
+    }
+  ]
+}
